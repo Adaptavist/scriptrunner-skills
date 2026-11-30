@@ -127,7 +127,7 @@ Run `pnpm test`. `npm test` runs the same script. `pnpm typecheck` compiles both
 
 Node 22 or newer is the floor to assume: the CLI that wrote the clone requires it. The toolchain's own floors are lower, and the examples in this file ran on Node 24. `package.json` declares no `engines` field.
 
-Prefer pnpm. The clone ships no lockfile; it ships a `pnpm-workspace.yaml` that does two things pnpm needs: it allows the `unrs-resolver` build script that Jest 30's resolver depends on, and it hoists `@managed-api/*` to the root so the generated `scripts/api/**` files can import `@managed-api/commons-core`, a transitive dependency. The first `pnpm install` in a fresh clone writes `pnpm-lock.yaml`, so never pass it `--frozen-lockfile`. If pnpm refuses for want of a lockfile anyway, which it does when it believes it runs in CI, run `pnpm install --no-frozen-lockfile`. Use NPM only when pnpm is not installed.
+Prefer pnpm. The clone ships no lockfile; it ships a `pnpm-workspace.yaml` that does two things pnpm needs: it allows the `unrs-resolver` build script that Jest 30's resolver depends on, and it hoists `@managed-api/*` to the root so the generated `scripts/api/**` files can import `@managed-api/commons-core`, a transitive dependency. The first `pnpm install` in a fresh clone writes `pnpm-lock.yaml`, so never pass it `--frozen-lockfile`. If pnpm refuses for want of a lockfile anyway, which it does when it believes it runs in CI, run `pnpm install --no-frozen-lockfile`. Never pass `--ignore-workspace`, even when the clone sits inside another pnpm workspace: it skips the clone's own `pnpm-workspace.yaml`, so the hoist does not apply and `typecheck` fails on `scripts/api/**` for want of `@managed-api/commons-core`. Plain `pnpm install` in the clone uses the clone's file. Use NPM only when pnpm is not installed.
 
 In ESM mode the `jest` object is not a global. `describe`, `test`, `expect`, `beforeEach` and the rest are, but `jest.spyOn` and friends need `import { jest } from '@jest/globals'`, which the clone ships in `devDependencies`.
 
@@ -153,7 +153,7 @@ The file installs four globals and patches a fifth.
 
 What it does not do: `secure` is ignored and values round-trip unencrypted, `getAllKeys` is not paginated, payload size limits are not enforced, rate limiting never happens so the package's 429 retry path never runs, and every invocation in one test process shares the `invocation` scope. The store is a module-level map: tests in one file share it, and each test file gets a fresh copy because Jest gives every file its own module registry. To reset between tests in one file, delete the keys the test wrote, or replace the whole function with `jest.spyOn(global, '_processRecordStorageRequest').mockImplementation(...)`, which the mock's own comment suggests.
 
-`_triggerScript` backs `@sr-connect/trigger`. It logs a `console.warn` saying the call was ignored and resolves with `invocationId: 'MOCK_INVOCATION_ID'`. Nothing is triggered.
+`_triggerScript` backs `@sr-connect/trigger`. It logs a `console.warn` saying the call was ignored and resolves with `{ result: { invocationId: 'MOCK_INVOCATION_ID' } }`. Nothing is triggered. A spy that replaces it resolves the same shape: one returning `{ invocationId }` alone makes `triggerScript` throw "Result nor error was returned while triggering script."
 
 `ServiceError` is the platform's error class, same message format including the ` - ScriptRunner Connect Error code: <n>` suffix.
 
@@ -226,7 +226,7 @@ Two constraints on the class body:
 - Do not name your method `performHttpCall`. The `*-sr-connect` class declares a private one and TypeScript refuses a subclass that redeclares it, TS2415. Any other name works.
 - `getPlatformImplementation()` runs inside `super()`, before your own constructor fields are assigned. Read fields like a base URL inside the function that handles the request, never in the body of `getPlatformImplementation()` itself.
 
-`buildResponse(url, status, statusText, headers, body)` is a protected method on every Managed API core class and returns the `Response` the layer expects. `headers` is the `Headers` class from `@managed-api/commons-core`, not the web one; its constructor accepts a plain record. Build every fake response with it. A `Response` constructed directly from `@managed-api/commons-core`, `new Response(...)`, fails on the first body read with "Buffer implementation was not specified for Body", because only `buildResponse` sets the buffer implementation.
+`buildResponse(url, status, statusText, headers, body)` is a protected method on every Managed API core class and returns the `Response` the layer expects. `headers` is the `Headers` class from `@managed-api/commons-core`, not the web one; its constructor accepts a plain record. Its `get` matches names exactly as written, while the platform hands scripts lower-case names, so write every header name in lower case: `{ link: '<...>' }`, never `{ Link: '<...>' }`, or `get('link')` finds nothing locally. Build every fake response with it. A `Response` constructed directly from `@managed-api/commons-core`, `new Response(...)`, fails on the first body read with "Buffer implementation was not specified for Body", because only `buildResponse` sets the buffer implementation.
 
 ## Building a Context
 

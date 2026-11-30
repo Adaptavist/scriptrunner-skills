@@ -46,7 +46,7 @@ Each invocation reports its own limits: `context.timeout` in milliseconds and `c
 | `fetch` with a `Request` object, `signal`, `redirect`, `credentials`, `mode`, `cache` | Pass a URL string and `method`, `headers`, `body`, `agent` only.                                                    |
 | Streaming bodies                                                                      | The whole response is buffered before the promise resolves.                                                         |
 | WebSocket, streams, `structuredClone`, `queueMicrotask`, `crypto.randomUUID`          | Not available. `ulid` from the verified list covers IDs.                                                            |
-| `Intl.DateTimeFormat` `timeStyle`, and library additions after ES2020 in general      | `TypeError: Invalid option : option`. Pass explicit date parts; probe before relying on anything newer than ES2020. |
+| `Intl.DateTimeFormat` `timeStyle`, and library additions after ES2020 in general      | `TypeError: Invalid option : option`. Pass explicit date parts; `timeZone` with them works in Runtime V2 (one agent, 2026-11-09). Probe before relying on anything newer than ES2020. |
 | Unhandled rejection capture                                                           | A rejection on a promise you did not await is lost silently. Await everything or attach `catch`.                    |
 
 ### Runtime V2
@@ -98,11 +98,51 @@ Write every script for two readers: the person who maintains it, and the visual 
 
 **Documentation is required in every script you write or change, on every line it names, before every push.** The visual flow shows these comments in each step's details and on hover; a script without them charts as bare code.
 
-- Every function, the entry function included, gets a JSDoc. Its first sentence says what the function does, for a reader who does not read code: the chart shows that sentence on hover and the whole comment in the details of every call to the function. Detail goes in later paragraphs. Leave out `@param` and `@returns` unless they say something the types do not.
-- Put a JSDoc, `/** ... */`, directly above every statement that becomes a step in the chart: a Managed API call, a managed or global `fetch`, a record storage call, a `triggerScript`, an `if` or `switch`, a loop, a `try` and a `throw`. Say why the step is there, for the same reader. Above an `if`, a `switch`, a loop or a `try` it describes the whole block; a statement with several steps shows it on the first. Above a `case` or `default` it goes to the first step under it, and above a call inside `Promise.all([...])` to that call.
+- Every function, the entry function included, gets a JSDoc. Its first sentence says what the function does: the chart shows that sentence on hover and the whole comment in the details of every call to the function. Detail goes in later sentences. Leave out `@param` and `@returns` unless they say something the types do not.
+- Put a JSDoc, `/** ... */`, directly above every statement that becomes a step in the chart: a Managed API call, a managed or global `fetch`, a record storage call, a `triggerScript`, an `if` or `switch`, a loop, an iteration such as `items.filter(...)` or `items.map(...)`, a `try` and a `throw`. Code that only works on data counts too: the chart draws its loops, iterations and early returns as data steps, lighter, which the reader can hide. An iteration's comment goes above the statement that holds it, the `const` or the `return`. A `throw` inside an `if` gets its own comment as well as the one above the `if`: the chart draws both. Above an `if`, a `switch`, a loop or a `try` the comment describes the whole block; a statement with several steps shows it on the first. Above a `case` or `default` it goes to the first step under it, and above a call inside `Promise.all([...])` to that call.
+- Every interface and type gets a JSDoc too, saying what it holds. The chart does not show it, but the next person to read the code does.
 - A `//` comment is not shown. Above any of those statements, write `/** ... */`, never `//`.
+- Write every one of these comments as How to write the comments below says: the action first, in plain words, for a reader who does not read code.
 - Comment the why, not the what, everywhere else.
-- Before each push, read every script you changed from top to bottom against this list: each function has its JSDoc, and each step named above has a `/** ... */` directly above it. Add what is missing, then push.
+- Before each push, read every script you changed from top to bottom against this list: each function, interface and type has its JSDoc, each step named above has a `/** ... */` directly above it, every `throw` included, and each comment starts with the action. Add or rewrite what falls short, then push. Then generate the visual flow, as Visual flow in `references/cli-workflow.md` describes: its `result.missingComments` lists each step and function still without a comment, with what to add.
+
+### How to write the comments
+
+Many of the people who read these comments in the visual flow are not developers. They open it to see what an integration does and to check it does what they asked for, and they have never been taught to read code. Write each comment so that such a reader can follow the whole logic from the comments alone.
+
+- **Start with the action.** The first words say what happens at this step, with a verb: `Check if`, `Throw an error if`, `Read`, `Save`, `Post`, `Download`, `Iterate over`, `Start`. The details and the reason follow the action, in the same comment. A comment that gives only a detail or a reason, such as `Quiet retries on rate limiting, so a long run does not fill the console.`, leaves the reader guessing what the step does.
+- **Explain the logic in plain words.** Say what the step means for the integration, not how the code does it: `Check if the announcement has been posted already`, not `Check if the guid is in postedGuids`. Leave out code terms such as `undefined`, `null`, `array`, `guid`, `state` and `timestamp`. Use the product's own terms where they are the right ones: parameter, Record Storage, Managed API, event listener, scheduled trigger. When a technical term is unavoidable, say in a few words what it means the first time it appears.
+- **Name what the step works with.** A parameter by its key, exactly as written, so the reader can find it in the environment: `the SLACK_CHANNEL parameter`. A service by its name, and how the step reaches it: `via Managed API`, `in Record Storage`.
+- **Say what each outcome means** when the next step does not show it: `Check if the announcement has no title, link or readable date, and if so, skip it.`
+- **Word a check the way the code tests it.** The chart labels the branch where the condition holds `yes`, so `yes` has to be the case the block handles. Above `if (!vars.SLACK_CHANNEL)`, write `Check if the SLACK_CHANNEL parameter is missing`, not `is set`: the chart reads it as "missing? yes, throw an error".
+- **Say what an error means for the run.** A `throw` stops the run and marks it as failed, and the reader should know why that is the right thing here: `Throw an error if the feed could not be downloaded, so the run fails rather than looking as if there is no news.`
+
+Start each kind of step like this:
+
+| Step | Starts with | Example |
+| --- | --- | --- |
+| `if` | `Check if`, the condition as the code tests it, so that yes is the case the block handles, then what happens when it holds | `Check if the LOOKBACK_DAYS parameter is a number greater than 0` |
+| `throw` | `Throw an error if` and what went wrong, then why the run should stop | `Throw an error if the SLACK_CHANNEL parameter is not set, since there is no channel to post to` |
+| `switch` | `Choose what to do based on` and the value | `Choose what to do based on the kind of change Jira reported` |
+| Loop | `Iterate over` the items, and what is done with each | `Iterate over the new announcements and post each one, oldest first, so the channel reads in the order AWS announced them` |
+| Iteration: `filter`, `map`, `flatMap`, `find`, `some`, `every`, `reduce` | What it does with each item: `Keep each`, `Turn each`, `Find the first`, `Check if any`, `Check if every`, `Combine` | `Keep each announcement that has not been posted yet` |
+| `try` | `Try to` and the action, then what happens if it fails | `Try to update the issue, and whatever happens, mark the sync as finished` |
+| Managed API call | The action, then the service and `via Managed API` | `Post the announcement to the Slack channel via Managed API` |
+| `fetch` | The action and what it reaches | `Download the AWS What's New feed as XML text` |
+| Record storage call | `Read`, `Save` or `Delete`, what, and `in Record Storage` | `Save how far this run got in Record Storage, so the next run carries on from there` |
+| `triggerScript` | `Start the` script's name, then why | `Start the SyncIssues script for this project, so each project syncs in a run of its own` |
+| Function | What it does, verb first | `Downloads the AWS What's New feed as XML text.` |
+| Interface or type | What it holds | `Interface for holding one announcement read from the feed.` |
+
+What the reader sees changes like this:
+
+| Not | Write |
+| --- | --- |
+| `Fail with the parameter's name rather than posting to nowhere.` | `Check if the SLACK_CHANNEL parameter is missing.` |
+| `A feed that did not load must fail the run, not look like "no news".` | `Check if the feed failed to download. A feed that did not load must fail the run, not look like there is no news.` |
+| `Oldest first, so the channel reads in the order AWS announced things.` | `Iterate over the new announcements and post each one, oldest first, so the channel reads in the order AWS announced them.` |
+| `Link previews are off so each announcement stays one short line in the channel.` | `Post the announcement to the Slack channel via Managed API. Link previews are off, so each announcement stays one short line.` |
+| No comment above `throw` | `Throw an error if the feed could not be downloaded.` |
 
 The example below follows every rule in this section. Read the rest of the section too: Shape, Control flow, the table of loops, Avoid, Formatting, and Data and types.
 
@@ -115,16 +155,25 @@ const NOTIFIED_PREFIX = 'notified-';
 
 /**
  * Tells the team chat about a new urgent issue, once per issue.
+ *
+ * Runs each time an issue is created in Jira. Issues that are not urgent, and issues the integration created itself,
+ * are skipped.
  */
 export default async function (event: IssueCreatedEvent, context: Context<EV>): Promise<void> {
-	/** Only urgent issues, and never the integration's own. */
+	/** Check if the CHAT_WEBHOOK parameter is missing, since without it there is nowhere to post. */
+	if (!context.environment.vars.CHAT_WEBHOOK) {
+		/** Throw an error if the CHAT_WEBHOOK parameter is not set, so the run fails and the owner is told. */
+		throw new Error('Parameter CHAT_WEBHOOK is not set in this environment.');
+	}
+
+	/** Check if the issue is not urgent, or the integration created it itself, and if so, stop. */
 	if (!isUrgentFromSomeoneElse(event, context)) {
 		return;
 	}
 
 	const storage = new RecordStorage();
 
-	/** The team hears about each issue once, however often the event arrives. */
+	/** Check if the team was already told about this issue, and stop if so: the same event can arrive twice. */
 	if (await wasNotified(storage, event.issue.key)) {
 		return;
 	}
@@ -135,7 +184,7 @@ export default async function (event: IssueCreatedEvent, context: Context<EV>): 
 	await markNotified(storage, event.issue.key);
 }
 
-/** Whether the issue is urgent, and someone other than the integration's account created it. */
+/** Checks if the issue is urgent, and someone other than the integration's own account created it. */
 function isUrgentFromSomeoneElse(event: IssueCreatedEvent, context: Context<EV>): boolean {
 	const isUrgent = event.issue.fields.priority?.name === 'Highest';
 	const isOwnChange = event.user.accountId === context.environment.vars.SERVICE_USER_ID;
@@ -143,15 +192,15 @@ function isUrgentFromSomeoneElse(event: IssueCreatedEvent, context: Context<EV>)
 	return isUrgent && !isOwnChange;
 }
 
-/** Whether the team has already heard about the issue. */
+/** Checks if the team has already been told about the issue. */
 async function wasNotified(storage: RecordStorage, key: string): Promise<boolean> {
-	/** One record per issue the team was told about. */
+	/** Check if Record Storage holds a record for the issue. There is one for each issue the team was told about. */
 	return storage.valueExists(`${NOTIFIED_PREFIX}${key}`);
 }
 
 /** Reads the issue's summary from Jira. */
 async function getSummary(key: string): Promise<string> {
-	/** Read the summary as it is now, not as the event carried it. */
+	/** Read the issue's summary from Jira via Managed API, as it is now rather than as the event carried it. */
 	const issue = await JiraCloud.Issue.getIssue({ issueIdOrKey: key, fields: ['summary'] });
 
 	return issue.fields?.summary ?? key;
@@ -159,7 +208,10 @@ async function getSummary(key: string): Promise<string> {
 
 /** Posts one line about the issue to the team chat. */
 async function postToChat(vars: EV, key: string, summary: string): Promise<void> {
-	/** The webhook is a parameter, so each environment posts to its own channel. */
+	/**
+	 * Send the message to the team chat, at the address in the CHAT_WEBHOOK parameter. Each environment sets its own
+	 * address, so each posts to its own channel.
+	 */
 	await fetch(`${vars.CHAT_WEBHOOK}/messages`, {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json' },
@@ -167,9 +219,9 @@ async function postToChat(vars: EV, key: string, summary: string): Promise<void>
 	});
 }
 
-/** Remembers that the team has heard about the issue. */
+/** Remembers that the team has been told about the issue. */
 async function markNotified(storage: RecordStorage, key: string): Promise<void> {
-	/** Kept a month, so the records do not pile up for ever. */
+	/** Save a record for the issue in Record Storage, kept for 30 days so the records do not pile up for ever. */
 	await storage.setValue(`${NOTIFIED_PREFIX}${key}`, true, { ttl: 30 * 24 * 60 * 60 });
 }
 ```
@@ -178,7 +230,7 @@ Shape:
 
 - The entry function reads like a table of contents: the checks that end the run early first, then one call per step to a function whose name says what the step does.
 - One job per function, named with a verb for what it does in the integration's terms, `findOpenIssues` or `postSummaryToChannel`, never `process` or `handle`. The chart labels a call with the call as written and opens each function as a flow of its own.
-- Keep data shaping, such as mapping, filtering and formatting, in pure functions, apart from the functions that call a service, use record storage or trigger a script. The chart leaves out calls that reach none of those, so it shows only the integration's steps, and the pure functions can be tested on their own.
+- Keep data shaping, such as mapping, filtering and formatting, in pure functions, apart from the functions that call a service, use record storage or trigger a script. The chart draws a pure function with a loop, an iteration or an early return as a data step, lighter than the steps that reach a service, and leaves out one with none, such as a formatting helper. So the reader sees which steps touch other systems and can follow the rest, and the pure functions can be tested on their own.
 - Keep it simple. Plain functions called by name; no classes, generic dispatchers, wrappers that take a callback, or recursion for the workflow itself. When two ways work, write the obvious one.
 
 Control flow:
@@ -273,7 +325,7 @@ const baseUrl = context.environment.vars.BASE_URL
 if (!baseUrl) throw new Error('Parameter BASE_URL is not set in this environment.')
 ```
 
-A PASSWORD is never readable in code. The script sees `ENV_VARIABLE_<id>`; the real value is injected into the URL, headers or body of an outbound call whose content type is one of `application/json`, `application/xml`, `application/x-www-form-urlencoded`, `text/plain`, `text/css`, `text/csv`, `text/html`, `text/javascript` or `text/xml`. Any other content type does not get the substitution and the placeholder is sent as it stands. So a PASSWORD cannot be hashed, base64-encoded, concatenated into a Basic credential or passed to `agent`. Store the finished value instead, the complete `Basic ...` string for example, or use TEXT when the code must compute on it.
+A PASSWORD is never readable in code. The script sees `ENV_VARIABLE_<id>`; the real value is injected into an outbound call's URL and headers whatever the call carries, a body-less `GET` included. The body is the one place that depends on the content type: it gets the value when the type is one of `application/json`, `application/xml`, `application/x-www-form-urlencoded`, `text/plain`, `text/css`, `text/csv`, `text/html`, `text/javascript` or `text/xml`, and under any other type the placeholder is sent as it stands. So a PASSWORD cannot be hashed, base64-encoded, concatenated into a Basic credential or passed to `agent`. Store the finished value instead, the complete `Basic ...` string for example, or use TEXT when the code must compute on it.
 
 Every configurable value is a parameter: base URLs, timeouts, retry counts, feature flags, project keys. Never a secret in code. Check `ev-params.ts` before hard-coding; if a parameter does not exist, write against `context.environment.vars.NAME` and create it with `environment-parameter create`.
 
@@ -291,12 +343,16 @@ What a vendor's API, its Managed API package and its event types do that the typ
 | Confluence Cloud     | `confluence-cloud.md`     | a script calls Confluence Cloud                             |
 | Google Sheets        | `google-sheets.md`        | a script calls Google Sheets, or copies a spreadsheet       |
 | Atlassian Marketplace | `atlassian-marketplace.md` | a script calls the Marketplace reporting API               |
+| Bitbucket Cloud      | `bitbucket-cloud.md`      | a script calls Bitbucket Cloud, its Pipelines above all     |
+| HubSpot              | `hubspot.md`              | a script calls HubSpot's CRM through a Generic connector    |
 | Jira Cloud           | `jira-cloud.md`           | a script calls Jira Cloud or handles its events             |
+| Jira Service Management Cloud | `jira-service-management-cloud.md` | a script calls Jira Service Management Cloud |
+| Jira Service Management Cloud Assets | `jira-service-management-cloud-assets.md` | a script calls Assets, its external import above all |
 | monday.com           | `monday-com.md`           | a script calls monday.com or handles its events             |
 | ServiceNow           | `servicenow.md`           | a script calls ServiceNow or handles its events             |
 | Slack                | `slack.md`                | a script calls Slack or handles its events                  |
 
-Atlassian Automation and Atlassian Marketplace are the two rows that are not `app list` apps: the first is the sender behind the Confluence Cloud bridge, the second a vendor API reached through a Generic connector. A product with no row has no known gotchas yet. When the work finds one, it goes in the feedback notes against the product's name; see Feedback in `references/cli-workflow.md`.
+Atlassian Automation, Atlassian Marketplace and HubSpot are the rows that are not `app list` apps: the first is the sender behind the Confluence Cloud bridge, the other two vendor APIs reached through a Generic connector. A product with no row has no known gotchas yet. When the work finds one, it goes in the feedback notes against the product's name; see Feedback in `references/cli-workflow.md`.
 
 ### Three tiers
 
@@ -417,6 +473,8 @@ const JiraCloud = new JiraCloudApi(Generic.connectionId)
 const issue = await JiraCloud.Issue.getIssue({ issueIdOrKey: 'ISSUE-1' })
 ```
 
+The Generic connector's base URL is what the package's paths are appended to, so it stops where those paths start. Slack's package sends `/api/chat.postMessage`, so its base URL is `https://slack.com`, not `https://slack.com/api`. Read the paths in `node_modules/@managed-api/<service>-core/index.js` before choosing it.
+
 ## OAuth without a bespoke connector
 
 The Generic connector holds fixed credentials only. For an app that needs OAuth 2.0 with rotating tokens, build the flow in the workspace:
@@ -470,7 +528,7 @@ An app listener's event is the request body and nothing else: no headers, no sen
 
 An integration that listens to an app and also writes to it hears its own writes. Left alone the two sides answer each other forever, and nothing in the platform stops it: the loop ends at the team's monthly execution limit, capped at 500,000 on a plan that reports unlimited, by which time both systems hold the damage and the logs are 500,000 rows deep. Treat loop prevention as part of the design of every cyclic integration, not as hardening added later.
 
-The check that holds is the actor. Every write the integration makes is authenticated as the account that authorized the connector, the service user, so a script ignores any event that account caused and acts only on events caused by somebody else. Read the actor from the event, `event.user.accountId` and its equivalents, and return early with one log line when it matches.
+The check that holds is the actor. Every write the integration makes is authenticated as the account that authorized the connector, the service user, so a script ignores any event that account caused and acts only on events caused by somebody else. Read the actor from the event, `event.user.accountId` and its equivalents, and return early with one log line when it matches. The check assumes nobody else works as the service user. When people also act in the app as the connector's account, a shared admin login or a demo run from it, the actor check drops their changes as well. Ask the user whether anyone does, and when someone does, use the marker or the value comparison described below instead of the actor check, not beside it: an actor check that still returns early drops that person's changes before the marker is read.
 
 Resolve the service user's identity at runtime rather than storing it in a parameter, because re-authorizing a connector can change it and a stale value re-opens the loop silently. Call the app's own current-user endpoint through the same API connection the writes go through, Jira Cloud's `/rest/api/3/myself`, GitHub's `/user`, Slack's `auth.test`, and cache the answer in record storage with a TTL so it costs one call an hour rather than one an event.
 
@@ -492,7 +550,7 @@ async function serviceUserId(): Promise<string> {
 
 When the app exposes no such endpoint, probe the connector while building and confirm what you found with the user. When neither is possible, ask, and say plainly what a wrong answer costs: the integration filters nothing, every write is heard back, and the run stops only at the monthly limit. A user who does not know which account authorized the connector is not guessing on your behalf; `connector get` reports the host it points at and the web application's connector page names the account.
 
-Where the event carries no actor at all, the fallback is a marker the other side can recognize, a field the integration owns, a record in storage keyed by the object it just wrote and compared on the way back in, or a comparison that makes a write a no-op when the value already matches. State which one you used in the workspace README, under Considerations.
+Where the event carries no actor at all, or people share the service user's account, the fallback is a marker the other side can recognize, a field the integration owns, a record in storage keyed by the object it just wrote and compared on the way back in, or a comparison that makes a write a no-op when the value already matches. State which one you used in the workspace README, under Considerations.
 
 ### Generic HTTP events
 
@@ -850,6 +908,7 @@ Verified third-party packages, from the product's package manager. A pinned vers
 | `promise-throttle-all`          | latest        | concurrency limit over promises |
 | `slack-block-builder`           | latest        | Slack Block Kit                 |
 | `chai`, `@types/chai`           | 6.0.1, latest | assertions                      |
+| `fflate`                        | 0.8.3         | unzip, `unzipSync` (one agent, 2026-11-02: a 400 KB zip of 92 entries in about 2 s) |
 
 After writing something complex by hand, offer to replace it with one of these.
 

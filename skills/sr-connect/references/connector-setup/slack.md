@@ -1,6 +1,6 @@
 # Slack
 
-Authorized with a Slack app the user creates: its App ID, its signing secret and a bot token, typed into the dialog. No consent window and no choice of method. Snapshot 2026-09-15 from the web application's setup dialog, cross-checked the same day against https://docs.slack.dev/authentication/installing-with-oauth.
+Authorized with a Slack app the user creates: its App ID, its signing secret and a bot token, typed into the dialog. No consent window and no choice of method. Snapshot 2026-11-25 from the web application's setup dialog, cross-checked against https://docs.slack.dev/authentication/installing-with-oauth on 2026-09-15.
 
 ## Before you hand over
 
@@ -28,7 +28,7 @@ No callback and no window. "Done" saves the credentials and the connector reads 
 
 ## Fixed-key alternative through a Generic connector
 
-The same bot token as a header: Generic connector, base URL `https://slack.com/api`, header `Authorization: Bearer xoxb-...`, through `--input` as `generic.md` says. Build `SlackApi` from `@managed-api/slack-sr-connect` on the Generic connection as `references/scripting.md` shows. The CLI can create that connector authorized, which the Slack connector cannot be. Costs: the Generic connector holds no signing secret, so it cannot back a Slack event listener, and the connector reads as Generic. Never choose it for a workspace that has, or will have, a Slack listener; for an outbound-only integration it is a fair trade when the user wants no web application step.
+The same bot token as a header: Generic connector, base URL `https://slack.com`, header `Authorization: Bearer xoxb-...`, through `--input` as `generic.md` says. Build `SlackApi` from `@managed-api/slack-sr-connect` on the Generic connection as `references/scripting.md` shows. The base URL stops at the host because the Managed API adds `/api/` itself: it sends `/api/chat.postMessage`, so a base URL ending in `/api` makes every call go to `/api/api/...`. The CLI can create that connector authorized, which the Slack connector cannot be. Costs: the Generic connector holds no signing secret, so it cannot back a Slack event listener, and the connector reads as Generic. Never choose it for a workspace that has, or will have, a Slack listener; for an outbound-only integration it is a fair trade when the user wants no web application step.
 
 ## Expiry and re-authorization
 

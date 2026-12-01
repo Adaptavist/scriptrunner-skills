@@ -20,7 +20,13 @@ This page contains helpful interactive and video demos for ScriptRunner Connect.
 
 ### Demo: Agentic workflow
 
+External agent:
+
 [Media](https://demo.arcade.software/H8rf1qSMP7I6n9PdOvwb?embed&embed_mobile=tab&embed_desktop=inline)
+
+Embedded agent:
+
+[Media](https://app.arcade.software/share/RO8bRSPjGHvOT7I8ItbQ/)
 
 ### Connectors tutorial video
 

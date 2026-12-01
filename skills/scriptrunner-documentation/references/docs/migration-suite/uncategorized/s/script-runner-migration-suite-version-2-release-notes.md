@@ -6,6 +6,8 @@
 - Doc ID: doc-sms-c931ad72-10c6-46f5-9dbd-9abd9f2cc2fa-b013d35a5f01c274
 - Source: https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-version-2-release-notes
 
+Find the latest updates and enhancements for version 2 of ScriptRunner Migration Suite on this page.
+
 Find the latest updates and enhancements to [ScriptRunner Migration Agent](../../script-runner-migration-suite-web-app/script-runner-migration-agent.md), [ScriptRunner Migration Analyse and Assess Tool](../../script-runner-migration-suite-web-app/script-runner-migration-analyse-and-assess-tool.md), and [ScriptRunner Dev and Deployment Tool](script-runner-dev-and-deployment-tool.md) on this page.
 
 ## Welcome to ScriptRunner Migration Suite Version 2!

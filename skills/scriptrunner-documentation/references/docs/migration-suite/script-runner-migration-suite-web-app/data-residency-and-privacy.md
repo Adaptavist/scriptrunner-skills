@@ -70,7 +70,7 @@ The Migration Analyser does not utilise any AI or ScriptRunner Intelligence powe
 
 ### How does data residency work for ScriptRunner Intelligence?
 
-ScriptRunner Intelligence-powered features, such as the Migration Agent, use [Anthropic](https://www.anthropic.com/) as our third-party AI provider. Your data is never used to train AI models. Anthropic is discussed in the [Adaptavist Data Processing Amendum](https://www.theadaptavistgroup.com/policy/dpa).
+ScriptRunner Intelligence-powered features, such as the Migration Agent, use [Anthropic](https://www.anthropic.com/) as our third-party AI provider. Your data is never used to train AI models. Anthropic is discussed in the [Adaptavist Data Processing Addendum](https://www.theadaptavistgroup.com/policy/dpa).
 
 However, data processing for AI interactions may occur in any global region where Anthropic operates. Pinning is not possible for in-flight interactions with AI-powered features. Once responses are received, they are stored as part of your chat history in accordance with your selected data residency region.
 

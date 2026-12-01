@@ -14,6 +14,10 @@ The embedded agent is the AI agent built into the ScriptRunner Connect web app. 
 
 The embedded agent is about as capable as an AI agent you run yourself with the [ScriptRunner Connect CLI](https://docs.adaptavist.com/src/latest/external-coding/cli-command-line-interface/) and the [sr-connect skill](https://www.skills.sh/adaptavist/scriptrunner-skills/sr-connect). That is because it uses the same CLI and skill within its own sandbox, with additional guidance for working in the web app. On top of that, it runs in a secure hosted sandbox and comes with security settings you control for each task.
 
+## Demo
+
+[Media](https://app.arcade.software/share/RO8bRSPjGHvOT7I8ItbQ/)
+
 ## Key terms
 
 Embedded agent

@@ -7,7 +7,7 @@ When producing ScriptRunner Cloud Dev and Deployment Tool (D+D) YAML for existin
 
 - **Workflow rules (conditions, validators, post functions): do not set identity at all.** `parameters.id` and `config.uuid` are assigned by the server when the descriptor is saved, deterministically from the configuration. Put any value in those fields; it will be replaced and you will be told what it was replaced with. Do not run `uuidgen`, do not copy a UUID from the source, and above all never copy a UUID from a _different_ rule to satisfy a "copy the UUID" instruction.
   Why: Data Center function ids are not unique. Copying a workflow or importing workflow XML clones `FIELD_FUNCTION_ID`, so one id legitimately appears in many workflows. The server retains a canonical UUID or a 40-character hex Script Registry id as `parameters.id`; other shapes are replaced with a derived UUID. Duplicate `parameters.id` values are reported on export but do not block the download. Fix them in the downloaded project (`uuidgen` or remove a duplicate) before deploy. `config.uuid` is always derived because those ids are global. The original Data Center function id remains the configuration's source id in the migration tooling.
-- **Other features (scripted fields, listeners, jobs, behaviours): copy the Data Center UUID 1:1** into the entry's `uuid`, and behaviour `fieldUuid` values likewise. These are genuine stable identity and are not cloned the way workflow function ids are.
+- **Other features (scripted fields, listeners, jobs, behaviours): copy the Data Center UUID 1:1** into the entry's `uuid`, and behaviour `fieldUuid` values likewise. These are genuine stable identity and are not cloned the way workflow function ids are. A `product: jsm` Behaviour is the exception: write the Data Center Behaviour id as its `uuid`, and the server replaces it with one derived from that id, the view family and the field, because one Data Center Behaviour can become several JSM Behaviours.
   If a Data Center uuid for one of these is not a canonical UUID (8-4-4-4-12 hex), say so explicitly instead of inventing one: the deploy tool will reject it and the configuration needs re-analysis.
 - Only generate a new UUID when creating a genuinely new entry for one of those features, and only with `uuidgen`.
 - When finishing a descriptor converted from Data Center configuration, tell the user which identity was retained and which was server-assigned. If the corresponding configuration was already deployed via JCMA, retained UUIDs mean deployment writes to that existing Cloud configuration rather than a different one.
@@ -18,6 +18,7 @@ When producing ScriptRunner Cloud Dev and Deployment Tool (D+D) YAML for existin
 - Form: `%<prefix><exactDataCenterValue>%`, e.g. prefix `user-` plus value `JIRAUSER85335` gives `%user-JIRAUSER85335%`. The prefix selects the entity type, so naming the marker correctly is all the registration required. Do not record placeholders anywhere else.
 - Prefixes (the complete list; nothing else is resolvable): `user-`, `group-`, `customField-`, `customFieldOption-`, `customFieldConfigScheme-`, `appCustomField-`, `project-`, `projectCategory-`, `projectRole-`, `status-`, `issueType-`, `issueLinkType-`, `issueLink-`, `issue-`, `issueSecurityLevel-`, `priority-`, `resolution-`, `component-`, `version-`, `sprint-`, `rapidView-`, `filter-`, `screen-`, `workflowRule-`, `comment-`, `workLog-`, `fileAttachment-`, `requestType-`, `portalPage-`, `customerOrganization-`.
 - Never invent a prefix. `%transitionId-51%` or `%actionId-…%` cannot be entered in the mapping file, so the save is rejected. An identifier that no prefix covers (workflow transition and action ids, for example) keeps its literal Data Center value and is reported as a manual verification step.
+- A `product: jsm` Behaviour's `mappings` are the exception: service desk keys stay literal project keys, because `%project-…%` resolves to a Jira project id that the deploy tool rejects as a service desk, and request types stay names, `%requestType-…%` placeholders or the `SMS: choose request types for …` value.
 - Examples: `%user-JIRAUSER85335%`, `%group-jira-administrators%`, `%customField-customfield_11402%`, `%projectRole-10900%`.
 - Reuse one marker for one identifier everywhere it appears. Two markers for the same Data Center key under one entity type is a mapping-file error.
 - Only `%…%` is substituted. A free-form marker such as `<accountId-for-JIRAUSER123>`, `ACCOUNT_ID_FOR_JIRAUSER123`, `REPORTER_ACCOUNT_ID`, or `customfield_XXXXX` is never resolved. It ships as literal text, and the rule then silently never matches for anyone.
@@ -88,7 +89,7 @@ Jira Cloud has no usernames. When the Data Center source identifies or compares 
 </absolute_binding_must_not_fail_rules>
 <behaviours_support>
 <overview>
-Cloud Behaviours scripts use TypeScript, not Groovy. The behaviours context provides a rich TypeScript API for controlling field visibility, validation, and behaviour on Jira issue screens.
+Cloud Behaviours scripts use TypeScript, not Groovy. The behaviours context provides a rich TypeScript API for controlling field visibility, validation, and behaviour on Jira issue screens, and on Jira Service Management's customer portal and agent screens.
 </overview>
 <documentation_first>
 Use the bundled `scriptrunner-documentation` and `scriptrunner-example-scripts` skills for Behaviours when API details are uncertain, the task is novel, or you need to confirm a specific capability or limitation.
@@ -160,8 +161,10 @@ When and for which field each platform runs a script:
 - GIC: {type:'jira:uiModifications', project:{id,key,type}, issueType:{id,name}, viewType:'GIC'}
 - IssueView: {type:'jira:uiModifications', project:{id,key,type}, issueType:{id,name}, issue:{id,key}, viewType:'IssueView'}
 - IssueTransition: {type:'jira:uiModifications', project:{id,key,type}, issueType:{id,name}, issue:{id,key}, issueTransition:{id}, viewType:'IssueTransition'}
+- JSMRequestCreate (customer portal): {type, portal:{id}, request:{typeId}, viewType:'JSMRequestCreate'}. The portal and request type ids are numbers, and there is no project or issueType.
+- GICAgentView, IssueViewAgentView, IssueTransitionAgentView (JSM agent screens): check getContext in the bundled Behaviours API documentation before relying on any field. A request type is at most an id there, never a name.
 
-Compare IDs as strings (e.g. transitionId === '31').
+Compare IDs as strings (e.g. transitionId === '31'), except the numeric portal ids above. To branch on the screen, compare extension.viewType with the view type names above.
 </context_shape_compact>
 <dc_to_cloud_mapping_rules>
 Apply these mappings when converting Data Center Behaviours patterns:
@@ -170,7 +173,8 @@ Apply these mappings when converting Data Center Behaviours patterns:
 - setHidden(false) -> setVisible(true)
 - setFormValue(...) -> setValue(...)
 - setFieldOptions([...labels...]) -> setOptionsVisibility([...optionIds...], true)
-- getIssueContext().getIssueType().name -> (await getContext()).extension.issueType.name
+- getIssueContext().getIssueType().name -> (await getContext()).extension.issueType.name (Jira screens; the customer portal context has no issueType)
+- getRequestTypeName() (JSM) -> take the request type id from the context, then resolve its name with GET /rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}
 
 Preserve the identity of any IDs supplied in prompt comments or context exactly. In output produced for the Dev and Deployment Tool or a portable migration project, encode environment-specific ids with the matching `%alias%` marker. Use the source's literal ids directly only in an ordinary non-migration standalone script targeting one known Cloud site.
 </dc_to_cloud_mapping_rules>

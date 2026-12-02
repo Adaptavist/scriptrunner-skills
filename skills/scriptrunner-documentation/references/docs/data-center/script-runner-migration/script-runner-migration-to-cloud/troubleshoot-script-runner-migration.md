@@ -14,11 +14,7 @@ ScriptRunner for Jira Cloud does not have the same feature set as the Server/Dat
 
 Tip: Try our migration tools!
 
-The ScriptRunner Migration Suite is a suite of tools that helps you plan, analyse, convert and deploy scripts with confidence, significantly reducing the manual migration effort. It supports (not replaces) your expertise. The suite is made up of three tools:
-
--   [ScriptRunner Migration Analyse and Assess Tool](../../../migration-suite/script-runner-migration-suite-web-app/script-runner-migration-analyse-and-assess-tool.md): Use this tool to review your ScriptRunner Data Center scripts and configurations for risks and cloud readiness.
--   [The ScriptRunner Migration Agent](../../../migration-suite/script-runner-migration-suite-web-app/script-runner-migration-agent.md): Use our specialised AI chat agent to create, convert, and optimise scripts, or you can use it to answer a variety of different questions about ScriptRunner.
--   [ScriptRunner Dev and Deployment Tool](../../../migration-suite/uncategorized/s/script-runner-dev-and-deployment-tool.md): Use this tool to organise and deploy ScriptRunner Cloud scripts. It is focused on making it easier and faster for consultants and developers to migrate, test, and deploy scripts from ScriptRunner DC to Cloud.
+The [ScriptRunner Migration Suite](../../../migration-suite/uncategorized/s/script-runner-migration-suite-web-app.md) is a set of tools that helps you plan, analyze, convert, and deploy scripts with confidence, significantly reducing manual migration effort. It supports your expertise rather than replacing it.
 
 If you have any questions, need help, or would like to request access, the quickest way to get assistance is through our [dedicated support portal](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/1069).
 
@@ -32,6 +28,24 @@ If you've renamed or customized the Epic Link default field in your Jira instanc
 Atlassian has deprecated the Epic Link field and now recommends using the Parent property to link to epics. Since the Epic Link field was customizable, any epic fields that you have renamed or customized are no longer supported in JQL queries.
 
 You can use this section to learn about some known issues and common issues surrounding migrations to ScriptRunner for Jira Cloud from Server and understand how to use reports if you encounter a failed migration.
+
+## ScriptRunner versions and migration
+
+ScriptRunner for Jira Cloud now runs on Atlassian Forge. If you migrate with the Jira Cloud Migration Assistant (JCMA), your ScriptRunner for Jira DC version decides which version of ScriptRunner for Jira Cloud you can migrate to.
+
+### My JCMA migration doesn't work as expected
+
+Check your ScriptRunner for Jira DC version first. Unless you're on 10.21.0 or later, or 9.47.0 or later, you need to take action before you migrate. See [Check your ScriptRunner version](https://docs.adaptavist.com/sr4js/latest/scriptrunner-migration/scriptrunner-migration-to-cloud/migration-checklist#check-your-scriptrunner-version--en) for your options.
+
+### I started migrating before checking my version
+
+If you can, upgrade ScriptRunner for Jira DC to 10.21.0 or later, or 9.47.0 or later. Then create a new migration plan for ScriptRunner in JCMA, instead of retrying your existing migration. If you can't upgrade, see [Check your ScriptRunner version](https://docs.adaptavist.com/sr4js/latest/scriptrunner-migration/scriptrunner-migration-to-cloud/migration-checklist#check-your-scriptrunner-version--en) for your options.
+
+### I'm migrating from ScriptRunner for Jira DC 8.x
+
+JCMA is available for ScriptRunner for Jira DC 8.18.0 or later 8.x versions and may work, but these migrations aren't covered by our [support policy](https://www.scriptrunnerhq.com/support-policy). We recommend upgrading ScriptRunner for Jira DC before you migrate. If you can't upgrade, ScriptRunner for Jira Cloud must be on version 55.0.0 when you migrate.
+
+Still having problems migrating to Cloud? Raise a ticket through our [support portal](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/27) and we'll help.
 
 ## Common Issues with Script Runner Enhanced Search Server to Cloud Filter Migration
 

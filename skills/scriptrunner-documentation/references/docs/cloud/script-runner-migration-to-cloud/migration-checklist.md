@@ -34,19 +34,46 @@ Scripts in Jira Cloud do not execute within the same process as Jira DC and so m
 
 Tip: Try our migration tools!
 
-The ScriptRunner Migration Suite is a suite of tools that helps you plan, analyse, convert and deploy scripts with confidence, significantly reducing the manual migration effort. It supports (not replaces) your expertise. The suite is made up of three tools:
-
--   [ScriptRunner Migration Analyse and Assess Tool](../../migration-suite/script-runner-migration-suite-web-app/script-runner-migration-analyse-and-assess-tool.md): Use this tool to review your ScriptRunner Data Center scripts and configurations for risks and cloud readiness.
--   [The ScriptRunner Migration Agent](../../migration-suite/script-runner-migration-suite-web-app/script-runner-migration-agent.md): Use our specialised AI chat agent to create, convert, and optimise scripts, or you can use it to answer a variety of different questions about ScriptRunner.
--   [ScriptRunner Dev and Deployment Tool](../../migration-suite/uncategorized/s/script-runner-dev-and-deployment-tool.md): Use this tool to organise and deploy ScriptRunner Cloud scripts. It is focused on making it easier and faster for consultants and developers to migrate, test, and deploy scripts from ScriptRunner DC to Cloud.
+The [ScriptRunner Migration Suite](../../migration-suite/uncategorized/s/script-runner-migration-suite-web-app.md) is a set of tools that helps you plan, analyze, convert, and deploy scripts with confidence, significantly reducing manual migration effort. It supports your expertise rather than replacing it.
 
 If you have any questions, need help, or would like to request access, the quickest way to get assistance is through our [dedicated support portal](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/1069).
+
+### Check your ScriptRunner version
+
+ScriptRunner for Jira Cloud now runs on Atlassian Forge. To migrate with the Jira Cloud Migration Assistant (JCMA) to the latest version of ScriptRunner for Jira Cloud, you need ScriptRunner for Jira DC 10.21.0 or later, or 9.47.0 or later.
+
+If you're on an earlier version, check the table below and take the action for your version before you migrate. Otherwise, your migration may fail.
+
+| ScriptRunner for Jira DC version | JCMA support | Before you migrate |
+| --- | --- | --- |
+| 10.21.0 or later, 9.47.0 or later | Supported | No action needed. JCMA migrates your data straight to the latest version of ScriptRunner for Jira Cloud. |
+| 10.20.x, 9.43.0-9.46.x | Supported | Upgrade ScriptRunner for Jira DC, or turn on the dark feature, or downgrade ScriptRunner for Jira Cloud to version 55.0.0 and upgrade it again after migration. |
+| 10.0.0-10.19.x, 9.1.0-9.42.x | Supported | Upgrade ScriptRunner for Jira DC, or downgrade ScriptRunner for Jira Cloud to version 55.0.0 and upgrade it again after migration. |
+| 8.18.0 or later 8.x versions | Not covered by our [support policy](https://www.scriptrunnerhq.com/support-policy), but may work | Upgrade ScriptRunner for Jira DC, or downgrade ScriptRunner for Jira Cloud to version 55.0.0 and upgrade it again after migration. |
+| Earlier than 8.18.0 | Not supported | Upgrade ScriptRunner for Jira DC to a supported version. |
+
+We recommend upgrading ScriptRunner for Jira DC if you can. You can then migrate straight to the latest version of ScriptRunner for Jira Cloud, without downgrading and upgrading the Cloud app.
+
+Note: The move to Forge doesn't change the process or the data ScriptRunner shares with JCMA. If you've tested a migration before, expect the same results.
+
+If you're on ScriptRunner for Jira DC 10.20.x or 9.43.0-9.46.x and can't upgrade, a Jira administrator can turn on the `scriptrunner.forge.sr-jira-cloud` dark feature site-wide. To find out how, see Atlassian's [Manage dark features in Jira Data Center](https://support.atlassian.com/jira/kb/manage-dark-features-in-jira-data-center/) article. Then run the app migration in JCMA. If you've already started a migration, create a new migration plan for ScriptRunner instead of retrying it. JCMA migrates your data straight to the latest version of ScriptRunner for Jira Cloud.
+
+On any supported version, if you can't upgrade ScriptRunner for Jira DC, you can downgrade ScriptRunner for Jira Cloud before you migrate:
+
+1.  Raise a ticket at [Atlassian Support](https://support.atlassian.com/contact/), select Migration Support, and quote ticket ECOSYS-168993 so Atlassian has context.
+    
+    Note: Only Atlassian Migration Support can downgrade ScriptRunner for Jira Cloud, so make sure you select Migration Support when you raise your ticket.
+    
+2.  Ask Atlassian Migration Support to downgrade ScriptRunner for Jira Cloud to version 55.0.0.
+3.  Run your migration.
+    
+    If you've already started a migration, create a new migration plan for ScriptRunner instead of retrying it.
+    
+4.  After your migration, ask Atlassian Migration Support to upgrade ScriptRunner for Jira Cloud to the latest version.
 
 ### Back up your instance
 
 Start by backing up your current DC environment, including all scripts and configurations.
-
-Warning: Before migrating, ensure you're using ScriptRunner for Jira DC version 8.18.0 or above.
 
 ### Create a migration plan
 
@@ -133,11 +160,11 @@ You can now recreate all your custom scripts and scriptrunner configurations in 
 
 ### Migrate ScriptRunner with Jira Cloud Migration Assistant
 
+CAUTION: Before you migrate, make sure you're on a supported version of ScriptRunner for Jira DC. See [Check your ScriptRunner version](https://docs.adaptavist.com/sr4jc/latest/scriptrunner-migration-to-cloud/migration-checklist#check-your-scriptrunner-version--en).
+
 When using [JCMA](https://marketplace.atlassian.com/apps/1222010/jira-cloud-migration-assistant?hosting=datacenter&tab=overview&_gl=1*l8m3e8*_gcl_aw*R0NMLjE3NDQ3MDg1NDIuQ2owS0NRandoX2lfQmhDekFSSXNBTmltZW9FQXlzOUxmdG81Zm1UeHVEdEVMTXFZbUtIQU5OWHZrUXBhbzZxblZjQ0c5T0lHSThBZVVWc2FBbkZURUFMd193Y0I.*_gcl_au*NjI2MTU5MDguMTc1MDA2MDUzNw..*_ga*MTYzNTU0NTI3OC4xNzQyMjI2ODg5*_ga_C6V1F2HSMM*czE3NTAzMTkyMzIkbzkzNiRnMSR0MTc1MDMyNTAwMSRqNjAkbDAkaDM3NTg2NTkzNQ..) for migration, the process is partially automated. However, you will still need to perform many migration tasks manually (such as recreating built-in feature configurations, behaviours, fragments, and more). This section outlines what JCMA can migrate automatically and what requires manual intervention.
 
-CAUTION:
-
-ScriptRunner Data During JCMA Migrations
+CAUTION: ScriptRunner Data During JCMA Migrations
 
 When migrating from Jira Data Center to Jira Cloud using the Jira Cloud Migration Assistant (JCMA), ScriptRunner configuration data migrates as part of your Jira data.
 

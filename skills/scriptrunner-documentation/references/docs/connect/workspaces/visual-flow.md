@@ -24,6 +24,10 @@ Entry point
 
 A script function that something triggers: a manual trigger, a scheduled trigger, an event listener or another script.
 
+Data step
+
+A loop, a decision, or a function call in code that only works on data, such as sorting, filtering, or reshaping values. It calls no external API endpoint, connector, record stoage, or other script. The chart draws data steps lighter and can hide them.
+
 HEAD
 
 The latest saved version of the workspace. An environment with no release deployed runs HEAD. A release has its own chart.
@@ -106,16 +110,30 @@ Click Legend in the chart to see every shape and line. The main ones are:
 | Entry point | The script function triggered. |
 | Decision or switch | A point where the code takes one path or another. |
 | Try and catch | Steps whose errors are caught and handled. |
-| Loop, Loop in parallel | Steps are repeated for each item, one after another or several at the same time. |
+| Loop, Loop in parallel | Steps repeated for each item, one after another or several at the same time. The label says what the loop does, such as "keep each order of orders that passes" or "turn each ID of issueIds into a new value". The item and the list it goes through are underlined. |
 | Calls started together | Calls that run at the same time, such as with `Promise.all`. |
 | Function call | A call to another function in the workspace. A stacked box can be opened to display its steps. |
 | Chained trigger | A script triggering another script with `triggerScript`. |
 | API connection, Fetch API call | A call to an external API endpoint, through a connector or with the Fetch API. |
 | Record storage | Reading or writing records. |
+| Data step | A loop, decision, or function call that only works on data. Drawn lighter, with a dashed outline. |
 | Throw | An error the code raises. |
 | Unresolved | A step the analyzer couldn't follow. |
 
 Lines show the flow in the direction it moves, the way back to the start of a loop, calls to a function or another script, and where an error is caught.
+
+## Data steps
+
+Scripts often do more than call other services. They also sort, filter, group and reshape the data between those calls. The chart draws that work as data steps: the loops in it, and calls to the workspace's own functions that only work on data, with the decisions inside them. A data step is drawn lighter than other steps, with a dashed outline and a label that isn't bold. Its details say "Data step: it only works on data and calls no service."
+
+Data steps are displayed by default. They help you follow how a script gets from one call to the next. When you only want to see what a script talks to, hide them:
+
+1.  Open an entry point's tab.
+2.  Turn off Show data steps, above the chart on the right.
+
+The chart is then drawn without them, and the steps around each data step are joined up. The details pane and Expand all follow the switch too. The browser remembers your choice for every chart.
+
+Note: Show data steps is only displayed when the chart has data steps. Charts generated before data steps were added have none. Click Regenerate to draw the chart with them.
 
 ## Egress firewall colors
 
@@ -144,7 +162,7 @@ A selected step also displays buttons for what you can do with it:
 | Open in editor | Opens the script in the editor at the step's line. |
 | Explain by AI agent | Opens the [embedded agent](../work-with-ai-agents/work-with-the-embedded-agent.md) with a request to explain the step and how it fits into the workspace. You review the request before sending it. Not displayed if the agent is disabled at the team level. |
 | Drill down | Opens the tab of the entry point that a script or chained trigger leads to. |
-| Expand in chart, Collapse in chart | Displays or hides the steps of a function call in place. |
+| Expand in chart, Collapse in chart | Displays or hides the steps of a function call, in place. Collapse in chart is also offered on the box of a function you expanded, and selects the function call again. |
 | Manage connector | Opens the connector used by the step. |
 | Open API connection | Opens the API connection used by the step. |
 | Open egress firewall | Opens the [egress firewall](https://docs.adaptavist.com/src/latest/security/egress-firewall-user-guide), when the call is blocked or waiting for approval. |
@@ -190,7 +208,11 @@ Once a workspace has a release, you can compare two versions of its chart: two r
 4.  To read the code itself, click Compare code. It displays the scripts side by side or inline and can hide lines and scripts that haven't changed.
 5.  Click Exit compare when you're done.
 
-If one of the versions has no chart yet or an outdated one, you can generate it from the comparison.
+If one of the versions has no chart yet, an outdated one, or one that can't be read, you can generate it from the comparison: click Generate or Regenerate followed by the version's name.
+
+When the two charts were drawn by different versions of ScriptRunner Connect, a note above the chart says so and offers to regenerate the older one. Regenerate it before you read the changes. Otherwise, steps that are only drawn differently now, such as data steps, may be marked as added or changed.
+
+Data steps are always displayed while you compare versions, so the Show data steps switch isn't there.
 
 ## Who can see and generate charts
 
@@ -213,6 +235,9 @@ The chart reads the code without running it, so it can only draw what the code d
     -   Changes you haven't saved in the editor aren't included.
 -   Code inside NPM packages isn't followed.
     -   A package that calls an external API endpoint itself, such as a vendor's SDK, isn't drawn and yields no warning, so the calls resolved figure can read 100% without it. The workspace's API connections, record storage and chained triggers are drawn.
+-   A chart larger than 30 MiB cannot be generated.
+    -   Expanding function calls stops at 2,250 boxes or 4,500 lines in one view.
+        
 -   Anything decided only while the script runs is marked, not drawn.
     -   A URL built at run time, a function or connection picked by a condition, or a chained trigger whose target is built at run time.
 -   Code run through `eval` or `new Function` isn't drawn and yields no warning.

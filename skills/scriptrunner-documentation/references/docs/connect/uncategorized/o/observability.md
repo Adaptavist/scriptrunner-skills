@@ -10,6 +10,7 @@ The observability section details how to drill down and find specific informatio
 
 The _Observability_ module is home to the following reporting features:
 
+-   [Operational Metrics](../../observability/operational-metrics.md)
 -   [Audit Logs](../../observability/audit-logs.md)
 -   [HTTP Logs](https://docs.adaptavist.com/src/latest/external-coding/test-and-run-scripts-locally#http-logs--en)
 -   [Script Failure Notifications](../../observability/script-failure-notifications.md)

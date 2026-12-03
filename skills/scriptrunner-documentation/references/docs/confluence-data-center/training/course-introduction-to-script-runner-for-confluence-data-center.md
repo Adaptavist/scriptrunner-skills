@@ -8,7 +8,7 @@
 
 Take a video course about the basics of using ScriptRunner for Confluence Data Center/Server.
 
--   [1.1 Video: Introduction to ScriptRunner for Confluence Data Center](https://docs.adaptavist.com/sr4c/latest/training/course-introduction-to-scriptrunner-for-confluence-data-center/video-introduction-to-scriptrunner-for-confluence-data-center#video-introduction-to-scriptrunner-for-confluence-data-center--en__video-introduction-to-scriptrunner-for-confluence-data-center)
+-   [1.1 Video: Introduction to ScriptRunner for Confluence Data Center](https://docs.adaptavist.com/sr4c/latest/training/course-introduction-to-scriptrunner-for-confluence-data-center/video-introduction-to-scriptrunner-for-confluence-data-center#video-introduction-to-scriptrunner-for-confluence-data-center--en)
 -   [1.2 Video: ScriptRunner for Confluence Settings and Permissions](https://docs.adaptavist.com/sr4c/latest/training/course-introduction-to-scriptrunner-for-confluence-data-center/video-scriptrunner-for-confluence-settings-and-permissions)
 -   [1.3 Video: Introduction to CQL for Confluence Administrators](https://docs.adaptavist.com/sr4c/latest/training/course-introduction-to-scriptrunner-for-confluence-data-center/video-introduction-to-cql-for-confluence-administrators)
 -   [1.4 Video: Introduction to Managing Your Confluence Instance with Built-in Scripts](https://docs.adaptavist.com/sr4c/latest/training/course-introduction-to-scriptrunner-for-confluence-data-center/video-introduction-to-managing-your-confluence-instance-with-built-in-scripts)

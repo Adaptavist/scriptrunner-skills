@@ -56,7 +56,7 @@ We recommend upgrading ScriptRunner for Jira DC if you can. You can then migrate
 
 Note: The move to Forge doesn't change the process or the data ScriptRunner shares with JCMA. If you've tested a migration before, expect the same results.
 
-If you're on ScriptRunner for Jira DC 10.20.x or 9.43.0-9.46.x and can't upgrade, a Jira administrator can turn on the `scriptrunner.forge.sr-jira-cloud` dark feature site-wide. To find out how, see Atlassian's [Manage dark features in Jira Data Center](https://support.atlassian.com/jira/kb/manage-dark-features-in-jira-data-center/) article. Then run the app migration in JCMA. If you've already started a migration, create a new migration plan for ScriptRunner instead of retrying it. JCMA migrates your data straight to the latest version of ScriptRunner for Jira Cloud.
+If you're on ScriptRunner for Jira DC 10.20.x or 9.43.0-9.46.x and can't upgrade, a Jira administrator can turn on the `scriptrunner.forge.sr-jira-cloud` dark feature site-wide. To find out how, see Atlassian's [Manage dark features in Jira Data Center](https://support.atlassian.com/jira/kb/manage-dark-features-in-jira-data-center/) article. Then run the app migration in JCMA. If you've already started a migration, cancel it instead of retrying it. In Jira Cloud, delete the projects from that migration, along with their workflows and workflow schemes. Then create a new migration plan that includes your projects and ScriptRunner. JCMA migrates your data straight to the latest version of ScriptRunner for Jira Cloud.
 
 On any supported version, if you can't upgrade ScriptRunner for Jira DC, you can downgrade ScriptRunner for Jira Cloud before you migrate:
 
@@ -67,7 +67,7 @@ On any supported version, if you can't upgrade ScriptRunner for Jira DC, you can
 2.  Ask Atlassian Migration Support to downgrade ScriptRunner for Jira Cloud to version 55.0.0.
 3.  Run your migration.
     
-    If you've already started a migration, create a new migration plan for ScriptRunner instead of retrying it.
+    If you've already started a migration, cancel it instead of retrying it. In Jira Cloud, delete the projects from that migration, along with their workflows and workflow schemes. Then create a new migration plan that includes your projects and ScriptRunner.
     
 4.  After your migration, ask Atlassian Migration Support to upgrade ScriptRunner for Jira Cloud to the latest version.
 

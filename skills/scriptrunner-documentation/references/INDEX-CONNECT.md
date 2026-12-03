@@ -1,9 +1,10 @@
 # ScriptRunner Connect Documentation Index
 
-Total pages: 72
+Total pages: 74
 
 | Title | Path | Source |
 | --- | --- | --- |
+| 1 December 2026 | references/docs/connect/release-notes/1-december-2026.md | https://docs.adaptavist.com/src/latest/release-notes#topic-7741--en |
 | Access Policies | references/docs/connect/rest-api/access-policies.md | https://docs.adaptavist.com/src/latest/rest-api#access-policies--en |
 | Advanced Managed API Concepts | references/docs/connect/managed-apis/advanced-managed-api-concepts.md | https://docs.adaptavist.com/src/latest/managed-apis#advanced-managed-api-concepts--en |
 | AI Assistant | references/docs/connect/get-help/ai-assistant.md | https://docs.adaptavist.com/src/latest/get-help#ai-assistant--en |
@@ -43,6 +44,7 @@ Total pages: 72
 | Managed API Structure | references/docs/connect/managed-apis/managed-api-structure.md | https://docs.adaptavist.com/src/latest/managed-apis#managed-api-structure--en |
 | Managed APIs | references/docs/connect/uncategorized/m/managed-apis.md | https://docs.adaptavist.com/src/latest/managed-apis |
 | Observability | references/docs/connect/uncategorized/o/observability.md | https://docs.adaptavist.com/src/latest/observability |
+| Operational Metrics | references/docs/connect/observability/operational-metrics.md | https://docs.adaptavist.com/src/latest/observability/operational-metrics |
 | Package Manager | references/docs/connect/workspaces/package-manager.md | https://docs.adaptavist.com/src/latest/workspaces#package-manager--en |
 | Parameters | references/docs/connect/workspaces/parameters.md | https://docs.adaptavist.com/src/latest/workspaces#parameters--en |
 | Perform Mutual TLS | references/docs/connect/scripting/code-snippets/perform-mutual-tls.md | https://docs.adaptavist.com/src/latest/scripting#code-snippets--en#perform-mutual-tls--en |

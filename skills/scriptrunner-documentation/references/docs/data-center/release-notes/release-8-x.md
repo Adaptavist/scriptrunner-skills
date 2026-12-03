@@ -1056,7 +1056,7 @@ In this release, we've focused on fixing bugs to improve your experience of Scri
 
 ### HAPI update
 
-We've developed HAPI updates for retrieving user date information and linking/unlinking issues with the issue type ID. Find out more details in the [HAPI Changelog](https://docs.adaptavist.com/sr4js/latest/release-notes/hapi-changelog#m_8-10-0--en__m_8-10-0).
+We've developed HAPI updates for retrieving user date information and linking/unlinking issues with the issue type ID. Find out more details in the [HAPI Changelog](https://docs.adaptavist.com/sr4js/latest/release-notes/hapi-changelog#m_8-10-0--en).
 
 New features
 

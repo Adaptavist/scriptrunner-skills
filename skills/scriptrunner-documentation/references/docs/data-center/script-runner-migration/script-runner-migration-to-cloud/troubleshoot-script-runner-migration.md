@@ -39,7 +39,7 @@ Check your ScriptRunner for Jira DC version first. Unless you're on 10.21.0 or l
 
 ### I started migrating before checking my version
 
-If you can, upgrade ScriptRunner for Jira DC to 10.21.0 or later, or 9.47.0 or later. Then create a new migration plan for ScriptRunner in JCMA, instead of retrying your existing migration. If you can't upgrade, see [Check your ScriptRunner version](https://docs.adaptavist.com/sr4js/latest/scriptrunner-migration/scriptrunner-migration-to-cloud/migration-checklist#check-your-scriptrunner-version--en) for your options.
+If you can, upgrade ScriptRunner for Jira DC to 10.21.0 or later, or 9.47.0 or later. Don't retry your existing migration, even after you upgrade. Cancel it, then follow the steps in [Check your ScriptRunner version](https://docs.adaptavist.com/sr4js/latest/scriptrunner-migration/scriptrunner-migration-to-cloud/migration-checklist#check-your-scriptrunner-version--en) to start a new migration.
 
 ### I'm migrating from ScriptRunner for Jira DC 8.x
 

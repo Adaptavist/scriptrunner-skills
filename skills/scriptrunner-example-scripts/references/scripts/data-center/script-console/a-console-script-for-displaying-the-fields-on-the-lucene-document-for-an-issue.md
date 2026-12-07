@@ -40,16 +40,20 @@ To use it, enter the key of the issue you wish to see the document for.
 ```groovy
 import com.atlassian.jira.component.ComponentAccessor
 import com.atlassian.jira.issue.index.DocumentConstants
-import com.atlassian.jira.issue.search.SearchProviderFactory
+import com.atlassian.jira.issue.search.DocumentTypes
+import com.atlassian.jira.search.Document
+import com.atlassian.jira.search.index.IndexAccessorRegistry
+import com.atlassian.jira.search.query.DefaultBooleanQuery
+import com.atlassian.jira.search.query.DefaultTermQuery
+import com.atlassian.jira.search.request.SearchRequest
 import com.onresolve.scriptrunner.canned.util.OutputFormatter
 import com.onresolve.scriptrunner.parameters.annotation.ShortTextInput
-import org.apache.lucene.index.Term
-import org.apache.lucene.search.BooleanClause
-import org.apache.lucene.search.BooleanQuery
-import org.apache.lucene.search.TermQuery
 
-def searchProviderFactory = ComponentAccessor.getComponent(SearchProviderFactory)
-def indexSearcher = searchProviderFactory.getSearcher(SearchProviderFactory.ISSUE_INDEX)
+import static com.atlassian.jira.issue.index.DocumentConstants.ISSUE_ID
+import static com.atlassian.jira.search.query.BooleanQuery.Occur.MUST
+
+def indexAccessorRegistry = ComponentAccessor.getComponent(IndexAccessorRegistry)
+def indexSearcher = indexAccessorRegistry.issuesIndexAccessor.searcher
 def issueManager = ComponentAccessor.issueManager
 
 @ShortTextInput(label = 'Issue Key', description = 'Enter an issue key to view the Lucene document')
@@ -60,12 +64,18 @@ assert issueKey: 'Please enter an issue key'
 def issue = issueManager.getIssueObject(issueKey)
 assert issue: 'Could not find an issue with this key'
 
-def bq = new BooleanQuery.Builder()
-    .add(new TermQuery(new Term(DocumentConstants.ISSUE_ID, issue.id.toString())), BooleanClause.Occur.MUST)
+def bq = new DefaultBooleanQuery.Builder()
+    .add(new DefaultTermQuery(DocumentConstants.ISSUE_ID, issue.id.toString()), MUST)
+    .build()
+def req = new SearchRequest.Builder(bq)
+    .documentType(DocumentTypes.ISSUE)
     .build()
 
-def docId = indexSearcher.search(bq, 1).scoreDocs.first().doc
-def document = indexSearcher.doc(docId)
+Document document = null
+try (def searchStream = indexSearcher.searchStream(req)) {
+    document = searchStream.hits.findFirst().get().document
+}
+assert document: 'Could not find document for this issue'
 
 OutputFormatter.markupBuilder {
     table(class: 'aui') {
@@ -75,11 +85,11 @@ OutputFormatter.markupBuilder {
                 td('Value')
             }
         }
-        document.fields.sort(false) { it.name() }.each { field ->
+        document.fieldNames.each { field ->
             tbody {
                 tr {
-                    td(field.name())
-                    td(field.stringValue())
+                    td(field)
+                    td(document.getString(field).get())
                 }
             }
         }

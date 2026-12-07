@@ -12,6 +12,22 @@ You can type your script directly into the browser or click the File tab, where 
 
 Read more about [script roots](https://docs.adaptavist.com/sr4c/latest/best-practices-and-app-management/script-roots).
 
+## Download Script Console output
+
+After you run a script, you can save what it produced to a file. Downloads cover the most recent run only. Select Download next to Run, then select one of the following:
+
+-   Result: the full output the script returned, unchanged. Not available if the script throws an exception or returns nothing.
+-   Logs: the content of the Logs tab, as a .log file. Available even if the script fails. Only the last 300 lines are kept.
+-   Run Details: a .json file with the output, logs, any error, timing, the Confluence version, and when the script ran. It never includes your script's code.
+
+The result uses the file extension that matches its content: .json for valid JSON, .xml for output that starts with an XML declaration, .html for output that contains HTML, and .txt for anything else.
+
+Tip: To get a .json file, return `JsonOutput.toJson(...)` from your script. Groovy maps and lists returned directly are usually saved as .txt.
+
+Files are named after the script file, or script-console-output for scripts entered in the Script field, followed by the date and time the script ran. For example, my-script-20261124-143005.json.
+
+CAUTION: Downloaded HTML files aren't sanitized, so any JavaScript in the output runs when you open the file in a browser. Only open HTML output from scripts you trust.
+
 ## Examples
 
 You can use one of these examples in your instance or modify it to fit a new situation.

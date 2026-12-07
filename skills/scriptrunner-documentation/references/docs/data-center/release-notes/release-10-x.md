@@ -18,6 +18,22 @@ The [ScriptRunner Migration Suite](../../migration-suite/uncategorized/s/script-
 
 If you have any questions, need help, or would like to request access, the quickest way to get assistance is through our [dedicated support portal](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/1069).
 
+## 10.22.0
+
+3 Dec 2026
+
+### Third-party dependencies updated to remove CVEs
+
+We've updated third party dependencies within ScriptRunner, including `dompurify`, to address known CVEs (Common Vulnerabilities and Exposures). These changes are part of our ongoing hardening work.
+
+### Script Console output download
+
+You can now [download the output](https://docs.adaptavist.com/sr4js/latest/features/script-console#script-console--en__script-console-download-output) of a script run in the Script Console as a file. The file contains the output exactly as shown on screen, in HTML or JSON with the matching file extension, and long outputs download in full. This makes it easier to save results or share them without copying and pasting.
+
+### Script Registry export bug fixed
+
+We've fixed an issue where the CSV export from the Script Registry showed true in the _Disabled_ column for some workflow functions that were actually enabled. The _Disabled_ column now reflects each workflow function's real setting.
+
 ## 10.21.0
 
 26 Nov 2026

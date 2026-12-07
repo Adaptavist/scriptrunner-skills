@@ -40,29 +40,36 @@ For making a POST request see [this solution](https://library.adaptavist.com/ent
 ## Script
 
 ```groovy
+import com.atlassian.oauth.Request
 import com.atlassian.sal.api.ApplicationProperties
 import com.atlassian.sal.api.UrlMode
-import com.atlassian.sal.api.net.Request
-import com.atlassian.sal.api.net.TrustedRequestFactory
 import com.onresolve.scriptrunner.runner.customisers.PluginModule
 import groovy.json.JsonSlurper
-import groovyx.net.http.URIBuilder
 
-@PluginModule
-TrustedRequestFactory trustedRequestFactory
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
 
 @PluginModule
 ApplicationProperties applicationProperties
 
 def url = applicationProperties.getBaseUrl(UrlMode.CANONICAL) + '/rest/api/2/myself'
-def request = trustedRequestFactory.createTrustedRequest(Request.MethodType.GET, url)
 
-def host = new URIBuilder(url).host
-request.addTrustedTokenAuthentication(host)
+def request = HttpRequest.newBuilder()
+    .uri(OAuthRequestSigner.createOAuthUri(url))
+    .header("Content-Type", "application/json")
+    .header("Authorization", OAuthRequestSigner.createAuthorizationHeader(url, Request.HttpMethod.GET))
+    .GET()
+    .build()
 
-def responseBody = request.execute()
+def response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString())
 
-def currentUser = new JsonSlurper().parseText(responseBody) as Map
+if (response.statusCode() >= 400) {
+    throw new Exception("Status code: ${response.statusCode()}. Response body: ${response.body()}")
+}
+
+def currentUser = new JsonSlurper().parseText(response.body()) as Map
 
 currentUser
 

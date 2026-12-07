@@ -8,6 +8,18 @@
 
 Feature release information about our 9.x versions.
 
+## 9.48.0
+
+3 Dec 2026
+
+### Third-party dependencies updated to remove CVEs
+
+We've updated third party dependencies within ScriptRunner, including `dompurify`, to address known CVEs (Common Vulnerabilities and Exposures). These changes are part of our ongoing hardening work.
+
+### Script Console output download
+
+You can now [download the output](https://docs.adaptavist.com/sr4c/latest/features/script-console#script-console--en__script-console-download-output) of a script run in the Script Console as a file. The file contains the output exactly as shown on screen, in HTML or JSON with the matching file extension, and long outputs download in full. This makes it easier to save results or share them without copying and pasting.
+
 ## 9.47.0
 
 26 Nov 2026

@@ -50,9 +50,9 @@ import groovy.transform.BaseScript
 import org.apache.commons.fileupload.disk.DiskFileItemFactory
 import org.apache.commons.fileupload.servlet.ServletFileUpload
 
-import javax.servlet.http.HttpServletRequest
-import javax.ws.rs.core.MultivaluedMap
-import javax.ws.rs.core.Response
+import jakarta.servlet.http.HttpServletRequest
+import jakarta.ws.rs.core.MultivaluedMap
+import jakarta.ws.rs.core.Response
 import java.nio.file.Files
 
 @BaseScript CustomEndpointDelegate delegate

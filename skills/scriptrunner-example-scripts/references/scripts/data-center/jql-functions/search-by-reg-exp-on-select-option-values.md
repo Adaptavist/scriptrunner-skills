@@ -36,18 +36,18 @@ import com.atlassian.jira.component.ComponentAccessor
 import com.atlassian.jira.issue.CustomFieldManager
 import com.atlassian.jira.issue.customfields.manager.OptionsManager
 import com.atlassian.jira.jql.builder.JqlQueryBuilder
-import com.atlassian.jira.jql.query.LuceneQueryBuilder
 import com.atlassian.jira.jql.query.QueryCreationContext
 import com.atlassian.jira.jql.validator.NumberOfArgumentsValidator
+import com.atlassian.jira.search.Query
+import com.atlassian.jira.search.jql.DefaultQueryFactory
 import com.atlassian.jira.user.ApplicationUser
 import com.atlassian.jira.util.MessageSet
 import com.atlassian.query.clause.TerminalClause
 import com.atlassian.query.operand.FunctionOperand
-import org.apache.lucene.search.Query
 
 class OptionMatchesFunction extends AbstractScriptedJqlFunction implements JqlQueryFunction {
 
-    LuceneQueryBuilder luceneQueryBuilder = ComponentAccessor.getComponent(LuceneQueryBuilder)
+    DefaultQueryFactory queryFactory = ComponentAccessor.getComponent(DefaultQueryFactory)
     OptionsManager optionsManager = ComponentAccessor.getComponent(OptionsManager)
     CustomFieldManager customFieldManager = ComponentAccessor.getCustomFieldManager()
 
@@ -113,7 +113,7 @@ class OptionMatchesFunction extends AbstractScriptedJqlFunction implements JqlQu
             .buildQuery()
             .whereClause
 
-        luceneQueryBuilder.createLuceneQuery(queryCreationContext, whereClause)
+        queryFactory.create(whereClause, queryCreationContext)
     }
 }
 ```

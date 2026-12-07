@@ -12,23 +12,39 @@ Run and test Groovy scripts interactively, query Jira data, make bulk changes, a
 | --- | --- |
 |  | Migrating to Jira Cloud? This feature is available in Cloud.<br>[Cloud Script Console documentation](../../cloud/features/script-console.md) |
 
-## What is the Script Console?
+## Script Console overview
 
-The _Script Console_ is the place for running one-off ad hoc scripts, and for learning and experimenting with the [Jira REST API](https://docs.atlassian.com/software/jira/docs/api/REST/latest/) and [HAPI](../uncategorized/h/hapi.md).
+The Script Console is the place for running one-off ad hoc scripts, and for learning and experimenting with the [Jira REST API](https://docs.atlassian.com/software/jira/docs/api/REST/latest/) and [HAPI](../uncategorized/h/hapi.md).
 
-You can either enter your script directly in the Script field, or click the _File_ tab, and type the path to a file. The file can be a fully-qualified path name to a .groovy file accessible to the server. If you provide a relative path name the file is resolved relative to your _[script roots](https://docs.adaptavist.com/sr4js/latest/best-practices/write-code/script-roots)_.
+Enter your script in the Script field, or select the File tab and type the path to a .groovy file the server can access. Relative paths are resolved from your [script roots](https://docs.adaptavist.com/sr4js/latest/best-practices/write-code/script-roots).
 
-## How to use the Script Console
+## Using the Script Console
 
-You can use the _Script Console_ to:
+You can use the Script Console to:
 
 -   Run a script to display information.
--   Run a one-off clean up task.
--   Bulk update issues, projects, users, versions etc.
+-   Run a one-off cleanup task.
+-   Bulk update issues, projects, users, and versions.
 
-For example, as an admin you have been given a list of users who have left the company. For security reasons, you need to remove these users as soon as possible. Usually, you would need to search for each name individually and manually delete each user. However, I can enter the list of user names and bulk delete all of them in one action using a script in the _Script Console_.
+For example, if you need to remove a list of users who've left the company, a script can delete them all in one action instead of you finding and deleting each one.
 
-Using the Script Console is an easy way to make bulk changes to issues returned by a JQL query. For example, I can look for issues with linked support cases and no watchers so I can then automatically add the linked support cases reporter to the related bug as a watcher.
+You can also make bulk changes to issues returned by a Jira Query Language (JQL) query. For example, find bugs with linked support cases and no watchers, then add each support case's reporter as a watcher.
+
+## Download Script Console output
+
+After you run a script, you can save what it produced to a file. Downloads cover the most recent run only. Select Download next to Run, then select one of the following:
+
+-   Result: the full output the script returned, unchanged. Not available if the script throws an exception or returns nothing.
+-   Logs: the content of the Logs tab, as a .log file. Available even if the script fails. Only the last 300 lines are kept.
+-   Run Details: a .json file with the output, logs, any error, timing, the Jira version, and when the script ran. It never includes your script's code.
+
+The result uses the file extension that matches its content: .json for valid JSON, .xml for output that starts with an XML declaration, .html for output that contains HTML, and .txt for anything else.
+
+Tip: To get a .json file, return `JsonOutput.toJson(...)` from your script. Groovy maps and lists returned directly are usually saved as .txt.
+
+Files are named after the script file, or script-console-output for scripts entered in the Script field, followed by the date and time the script ran. For example, my-script-20261124-143005.json.
+
+CAUTION: Downloaded HTML files aren't sanitized, so any JavaScript in the output runs when you open the file in a browser. Only open HTML output from scripts you trust.
 
 ## Before you start
 
@@ -37,24 +53,22 @@ Using the Script Console is an easy way to make bulk changes to issues returned 
 |  | See our Introduction to Scripting in ScriptRunner course to learn about using Groovy to write new scripts, and modify existing scripts in ScriptRunner.<br>[Scripting Training](../training/course-introduction-to-scripting-in-script-runner-for-jira-data-center.md) |
 |  | Broaden your horizons by exploring Script Console script examples.<br>[Example Scripts](https://www.scriptrunnerhq.com/help/example-scripts?ScriptRunner%5BrefinementList%5D%5Bapp%5D%5B0%5D=script-runner-jira&ScriptRunner%5BrefinementList%5D%5Bfeature%5D%5B0%5D=script-console&ScriptRunner%5BrefinementList%5D%5Bproduct%5D%5B0%5D=jira) |
 
-## Executing Script Console scripts remotely
+## Remote script execution
 
-You can also execute arbitrary code in the _Script Console_ remotely. Due to the url encoding this is a bit finicky. Assuming we have the following code in a file called script.groovy
+You can also run scripts in the Script Console remotely, though URL encoding makes this a bit finicky. For example, to run this code from a file called script.groovy:
 
 ```
-script.groovy
- 
 log.debug ("hello")
 log.debug ("sailor")
 ```
 
-We can execute it using the following curl command:
+Use the following curl command:
 
 ```
 curl -u admin:admin -X POST "http://<jira>/jira/rest/scriptrunner/latest/user/exec/" -H "X-Atlassian-token: no-check" -H "Content-Type: application/x-www-form-urlencoded; charset=UTF-8" -H "Accept: application/json" --data-urlencode "scriptText@script.groovy"
 ```
 
-To execute a file that already exists under a script root:
+To run a file that already exists under a script root:
 
 ```
 curl -u admin:admin -X POST "http://<jira>/jira/rest/scriptrunner/latest/user/exec/" -H "X-Atlassian-token: no-check" -H "Content-Type: application/x-www-form-urlencoded; charset=UTF-8" -H "Accept: application/json" --data-urlencode "scriptFile=foo/bar.groovy"

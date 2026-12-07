@@ -102,10 +102,10 @@ import groovy.json.JsonOutput
 import groovy.transform.BaseScript
 import org.apache.commons.lang3.StringUtils
 
-import javax.ws.rs.core.MultivaluedMap
-import javax.ws.rs.core.Response
+import jakarta.ws.rs.core.MultivaluedMap
+import jakarta.ws.rs.core.Response
 
-import static javax.ws.rs.core.Response.Status.BAD_REQUEST
+import static jakarta.ws.rs.core.Response.Status.BAD_REQUEST
 
 @BaseScript CustomEndpointDelegate delegate
 

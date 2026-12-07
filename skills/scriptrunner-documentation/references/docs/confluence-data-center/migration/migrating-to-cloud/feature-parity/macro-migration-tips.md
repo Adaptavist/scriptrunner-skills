@@ -10,9 +10,9 @@ Helpful information about macros to use during a migration.
 
 When you migrate from ScriptRunner for Confluence Server or Data Center to ScriptRunner for Confluence Cloud, most built-in macros are unsupported and need to be replaced with a custom Cloud macro to perform the same tasks. There are currently three built-in macros that ScriptRunner for Confluence Cloud supports. These built-in macros are:
 
--   [Add Label](../../../../confluence-cloud/features/macros/built-in-macros/add-label.md)
--   [Choose Label](../../../../confluence-cloud/features/macros/built-in-macros/choose-label.md)
--   [Page Info](../../../../confluence-cloud/features/macros/built-in-macros/page-info.md)
+-   [Add Label](https://docs.adaptavist.com/scriptrunner-for-confluence-isolated-cloud/latest/macros/add-label)
+-   [Choose Label](https://docs.adaptavist.com/scriptrunner-for-confluence-isolated-cloud/latest/macros/choose-label)
+-   [Page Info](https://docs.adaptavist.com/scriptrunner-for-confluence-isolated-cloud/latest/macros/page-info)
 
 Tip: Is there a macro that you would like to see supported in Cloud? Do you have an idea for a new macro? We want to hear from you! Please forward your requests and ideas via our [customer support portal](https://productsupport.adaptavist.com/servicedesk/customer/portal/40).
 

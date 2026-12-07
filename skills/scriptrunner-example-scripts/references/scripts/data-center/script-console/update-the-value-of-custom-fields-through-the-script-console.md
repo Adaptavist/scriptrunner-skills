@@ -55,7 +55,7 @@ Issues.getByKey(issueKey).update {
     setCustomFieldValue('MultiGroupPicker', 'jira-users', 'jira-administrators')
 
     // set date, and date-time custom fields
-    setCustomFieldValue('First DateTime', '04/Feb/12 8:47 PM')
+    setCustomFieldValue('First DateTime', '04/Feb/2012 8:47 PM')
     // setCustomFieldValue('Date', '04/Feb/12')
 
     // a "project picker" custom field - provide a project key

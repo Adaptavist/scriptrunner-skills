@@ -58,9 +58,9 @@ When you migrate from ScriptRunner for Confluence Server or Data Center to Scrip
 
 There are currently three built-in macros that ScriptRunner for Confluence Cloud supports. These built-in macros are:
 
--   [Add Label](../../../confluence-cloud/features/macros/built-in-macros/add-label.md)
--   [Choose Label](../../../confluence-cloud/features/macros/built-in-macros/choose-label.md)
--   [Page Info](../../../confluence-cloud/features/macros/built-in-macros/page-info.md)
+-   [Add Label](https://docs.adaptavist.com/scriptrunner-for-confluence-isolated-cloud/latest/macros/add-label)
+-   [Choose Label](https://docs.adaptavist.com/scriptrunner-for-confluence-isolated-cloud/latest/macros/choose-label)
+-   [Page Info](https://docs.adaptavist.com/scriptrunner-for-confluence-isolated-cloud/latest/macros/page-info)
 
 For tips on migrating these macros to ScriptRunner for Confluence Cloud, [check this out](https://docs.adaptavist.com/sr4c/latest/migration/migrating-to-cloud/feature-parity/macro-migration-tips).
 

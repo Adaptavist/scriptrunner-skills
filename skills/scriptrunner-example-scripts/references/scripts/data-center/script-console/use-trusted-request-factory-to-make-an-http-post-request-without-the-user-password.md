@@ -42,17 +42,17 @@ For making a GET request see [this solution](https://library.adaptavist.com/enti
 ```groovy
 import com.atlassian.jira.config.IssueTypeManager
 import com.atlassian.jira.project.ProjectManager
+import com.atlassian.oauth.Request
 import com.atlassian.sal.api.ApplicationProperties
 import com.atlassian.sal.api.UrlMode
-import com.atlassian.sal.api.net.Request
-import com.atlassian.sal.api.net.TrustedRequestFactory
 import com.onresolve.scriptrunner.runner.customisers.PluginModule
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
-import groovyx.net.http.URIBuilder
 
-@PluginModule
-TrustedRequestFactory trustedRequestFactory
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.nio.charset.StandardCharsets
 
 @PluginModule
 ApplicationProperties applicationProperties
@@ -67,11 +67,8 @@ def project = projectManager.getProjectByCurrentKey('JRA')
 def issueType = issueTypeManager.issueTypes.find { it.name == 'Bug' }
 
 def url = applicationProperties.getBaseUrl(UrlMode.CANONICAL) + '/rest/api/2/issue'
-def request = trustedRequestFactory.createTrustedRequest(Request.MethodType.POST, url)
 
-def host = new URIBuilder(url).host
-request.addTrustedTokenAuthentication(host)
-request.setRequestBody(JsonOutput.toJson([
+def requestBody = JsonOutput.toJson([
     fields: [
         project: [
             id: project.id
@@ -81,11 +78,23 @@ request.setRequestBody(JsonOutput.toJson([
         ],
         summary: 'build me a rocket',
     ]
-]), 'application/json')
+])
 
-def responseBody = request.execute()
+def request = HttpRequest.newBuilder()
+    .uri(OAuthRequestSigner.createOAuthUri(url))
+    .header("Content-Type", "application/json")
+    .header("Authorization", OAuthRequestSigner.createAuthorizationHeader(url, Request.HttpMethod.POST))
+    .POST(HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8))
+    .build()
 
-def issueAsMap = new JsonSlurper().parseText(responseBody) as Map
+def response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString())
+
+if (response.statusCode() >= 400) {
+    throw new Exception("Status code: ${response.statusCode()}. Response body: ${response.body()}")
+}
+
+def issueAsMap = new JsonSlurper().parseText(response.body()) as Map
 
 issueAsMap
 

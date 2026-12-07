@@ -99,7 +99,7 @@ def query = JqlQueryBuilder.newClauseBuilder().addFunctionCondition(
     "key = ${issue.key}"
 ).buildQuery()
 
-def searchResults = searchService.search(loggedInUser, query, PagerFilter.getUnlimitedFilter())
+def searchResults = searchService.search(loggedInUser, query, new PagerFilter(1000))
 
 searchResults.results ?: null
 ```

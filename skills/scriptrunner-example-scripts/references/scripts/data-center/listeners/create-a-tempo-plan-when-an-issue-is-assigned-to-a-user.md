@@ -29,15 +29,18 @@ of manually setting up plans for each issue in my project. I can use this script
 ## Script
 
 ```groovy
+import com.atlassian.oauth.Request
 import com.atlassian.sal.api.ApplicationProperties
 import com.atlassian.sal.api.UrlMode
-import com.atlassian.sal.api.net.Request
-import com.atlassian.sal.api.net.TrustedRequestFactory
 import com.onresolve.scriptrunner.runner.customisers.PluginModule
 import com.onresolve.scriptrunner.runner.customisers.WithPlugin
-import groovy.json.JsonOutput
-import groovyx.net.http.URIBuilder
 
+import groovy.json.JsonOutput
+
+import java.net.http.HttpClient
+import java.net.http.HttpRequest
+import java.net.http.HttpResponse
+import java.nio.charset.StandardCharsets
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
@@ -45,9 +48,6 @@ import java.time.format.DateTimeFormatter
 
 @PluginModule
 ApplicationProperties applicationProperties
-
-@PluginModule
-TrustedRequestFactory trustedRequestFactory
 
 // Default start time
 final startTime = '09:00'
@@ -71,11 +71,8 @@ if (!(issue.estimate && endDate)) {
 }
 
 def url = applicationProperties.getBaseUrl(UrlMode.CANONICAL) + '/rest/tempo-planning/1/plan'
-def request = trustedRequestFactory.createTrustedRequest(Request.MethodType.POST, url)
 
-def host = new URIBuilder(url).host
-request.addTrustedTokenAuthentication(host)
-request.setRequestBody(JsonOutput.toJson([
+def requestBody = JsonOutput.toJson([
     assigneeKey          : 'JIRAUSER10000',
     assigneeType         : 'USER',
     day                  : DateTimeFormatter.ISO_LOCAL_DATE.format(today),
@@ -86,8 +83,22 @@ request.setRequestBody(JsonOutput.toJson([
     secondsPerDay        : issue.estimate,
     start                : DateTimeFormatter.ISO_LOCAL_DATE.format(today),
     startTime            : startTime
-]), 'application/json')
+])
 
-request.execute()
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(OAuthRequestSigner.createOAuthUri(url))
+    .header("Content-Type", "application/json")
+    .header("Authorization", OAuthRequestSigner.createAuthorizationHeader(url, Request.HttpMethod.GET))
+    .POST(HttpRequest.BodyPublishers.ofString(requestBody, StandardCharsets.UTF_8))
+    .build()
+
+HttpResponse<String> response = HttpClient.newHttpClient()
+    .send(request, HttpResponse.BodyHandlers.ofString())
+
+if (response.statusCode() >= 400) {
+    throw new Exception("Status code: ${response.statusCode()}. Response body: ${response.body()}")
+}
+
+response.body()
 ```
 

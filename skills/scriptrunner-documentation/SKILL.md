@@ -4,9 +4,9 @@ description: ScriptRunner product documentation covering what each feature does,
 metadata:
     author: sms-core
     version: '1.0'
-    generated-doc-count: '932'
+    generated-doc-count: '935'
     generated-cloud-doc-count: '144'
-    generated-confluence-cloud-doc-count: '109'
+    generated-confluence-cloud-doc-count: '112'
     generated-confluence-data-center-doc-count: '214'
     generated-connect-doc-count: '74'
     generated-data-center-doc-count: '350'

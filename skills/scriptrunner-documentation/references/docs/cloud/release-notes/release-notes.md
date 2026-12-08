@@ -18,6 +18,12 @@ The ScriptRunner Migration Suite is a suite of tools that helps you plan, analys
 
 If you have any questions, need help, or would like to request access, visit our [dedicated support portal](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/1069/user/login?destination=portal%2F1069).
 
+## December 2026
+
+### MCP agent enhancements
+
+Your AI agent can now run scripts like the Script Console, check on long-running runs, and see which variables a listener script gets for its events. Check out [Connect AI Agents to ScriptRunner for Jira Cloud with MCP](../features/ai-and-agents/connect-ai-agents-to-script-runner-for-jira-cloud-with-mcp.md) for more information.
+
 ## November 2026
 
 ### Reuse Script Manager saved configurations

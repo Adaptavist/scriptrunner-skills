@@ -1827,6 +1827,44 @@
     "title": "Features"
   },
   {
+    "docId": "doc-sr4cc-04cfd81c-54c6-4519-b8eb-3cd12b48f176-38fca4a3159f0d53",
+    "hierarchy": [
+      "Features"
+    ],
+    "pageId": "04cfd81c-54c6-4519-b8eb-3cd12b48f176-38fca4a3159f0d53",
+    "platform": "confluence-cloud",
+    "relativePath": "references/docs/confluence-cloud/features/ai-and-agents.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents",
+    "spaceKey": "SR4CC",
+    "title": "AI and Agents"
+  },
+  {
+    "docId": "doc-sr4cc-57e535ef-c24f-47af-a518-2ec7eff37b35-8e4167c1c569c2cc",
+    "hierarchy": [
+      "Features",
+      "AI and Agents"
+    ],
+    "pageId": "57e535ef-c24f-47af-a518-2ec7eff37b35-8e4167c1c569c2cc",
+    "platform": "confluence-cloud",
+    "relativePath": "references/docs/confluence-cloud/features/ai-and-agents/connect-ai-agents-to-script-runner-for-confluence-cloud-with-mcp.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents/connect-ai-agents-to-scriptrunner-for-confluence-cloud-with-mcp",
+    "spaceKey": "SR4CC",
+    "title": "Connect AI Agents to ScriptRunner for Confluence Cloud with MCP"
+  },
+  {
+    "docId": "doc-sr4cc-e0ffa8e4-36c0-4645-93a5-51a31ffc285b-a0f80306019f94ad",
+    "hierarchy": [
+      "Features",
+      "AI and Agents"
+    ],
+    "pageId": "e0ffa8e4-36c0-4645-93a5-51a31ffc285b-a0f80306019f94ad",
+    "platform": "confluence-cloud",
+    "relativePath": "references/docs/confluence-cloud/features/ai-and-agents/rovo-integration.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents/rovo-integration",
+    "spaceKey": "SR4CC",
+    "title": "Rovo Integration"
+  },
+  {
     "docId": "doc-sr4cc-989fca0a-42b2-411b-986b-24af86af7831-a7d665432ffa452a",
     "hierarchy": [
       "Features"

@@ -1,6 +1,6 @@
 # Confluence Cloud Documentation Index
 
-Total pages: 109
+Total pages: 112
 
 | Title | Path | Source |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Total pages: 109
 | Adapt Scripts for Confluence Cloud | references/docs/confluence-cloud/migration/rewrite-scripts-for-cloud-guide/adapt-scripts-for-confluence-cloud.md | https://docs.adaptavist.com/sr4cc/latest/migration/rewrite-scripts-for-cloud-guide#adapt-scripts-for-confluence-cloud--en |
 | Adaptavist Bridge | references/docs/confluence-cloud/features/script-fragments/adaptavist-bridge.md | https://docs.adaptavist.com/sr4cc/latest/features/script-fragments#adaptavist-bridge-main--en |
 | Add Label | references/docs/confluence-cloud/features/macros/built-in-macros/add-label.md | https://docs.adaptavist.com/sr4cc/latest/features/macros/built-in-macros/add-label |
+| AI and Agents | references/docs/confluence-cloud/features/ai-and-agents.md | https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents |
 | Audit Logs | references/docs/confluence-cloud/features/logging/audit-logs.md | https://docs.adaptavist.com/sr4cc/latest/features/logging/audit-logs |
 | Breaking Changes | references/docs/confluence-cloud/release-notes/breaking-changes.md | https://docs.adaptavist.com/sr4cc/latest/release-notes/breaking-changes |
 | Built-In Macros | references/docs/confluence-cloud/features/macros/built-in-macros.md | https://docs.adaptavist.com/sr4cc/latest/features/macros/built-in-macros |
@@ -27,6 +28,7 @@ Total pages: 109
 | Coding Questions | references/docs/confluence-cloud/scripting-resources/coding-questions.md | https://docs.adaptavist.com/sr4cc/latest/scripting-resources#coding-questions--en |
 | Confluence Administration Built-In Scripts | references/docs/confluence-cloud/features/built-in-scripts/confluence-administration-built-in-scripts.md | https://docs.adaptavist.com/sr4cc/latest/features/built-in-scripts/confluence-administration-built-in-scripts |
 | Confluence Events Parity | references/docs/confluence-cloud/migration/feature-parity/confluence-events-parity.md | https://docs.adaptavist.com/sr4cc/latest/migration/feature-parity#confluence-events-parity--en |
+| Connect AI Agents to ScriptRunner for Confluence Cloud with MCP | references/docs/confluence-cloud/features/ai-and-agents/connect-ai-agents-to-script-runner-for-confluence-cloud-with-mcp.md | https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents/connect-ai-agents-to-scriptrunner-for-confluence-cloud-with-mcp |
 | Copy Page Tree | references/docs/confluence-cloud/features/built-in-scripts/confluence-administration-built-in-scripts/copy-page-tree.md | https://docs.adaptavist.com/sr4cc/latest/features/built-in-scripts/confluence-administration-built-in-scripts#copy-page-tree--en |
 | Copy Page Tree | references/docs/confluence-cloud/features/built-in-scripts/space-administration-built-in-scripts/copy-page-tree.md | https://docs.adaptavist.com/sr4cc/latest/features/built-in-scripts/space-administration-built-in-scripts/copy-page-tree |
 | Copy Space | references/docs/confluence-cloud/features/built-in-scripts/confluence-administration-built-in-scripts/copy-space.md | https://docs.adaptavist.com/sr4cc/latest/features/built-in-scripts/confluence-administration-built-in-scripts#copy-space--en |
@@ -85,6 +87,7 @@ Total pages: 109
 | Rename Labels | references/docs/confluence-cloud/features/built-in-scripts/space-administration-built-in-scripts/rename-labels.md | https://docs.adaptavist.com/sr4cc/latest/features/built-in-scripts/space-administration-built-in-scripts/rename-labels |
 | REST APIs | references/docs/confluence-cloud/get-started/general-information/rest-apis.md | https://docs.adaptavist.com/sr4cc/latest/get-started/general-information/rest-apis |
 | Rewrite Scripts for Cloud Guide | references/docs/confluence-cloud/migration/rewrite-scripts-for-cloud-guide.md | https://docs.adaptavist.com/sr4cc/latest/migration/rewrite-scripts-for-cloud-guide |
+| Rovo Integration | references/docs/confluence-cloud/features/ai-and-agents/rovo-integration.md | https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents/rovo-integration |
 | Script Console | references/docs/confluence-cloud/features/script-console.md | https://docs.adaptavist.com/sr4cc/latest/features/script-console |
 | Script Execution | references/docs/confluence-cloud/get-started/general-information/script-execution.md | https://docs.adaptavist.com/sr4cc/latest/get-started/general-information/script-execution |
 | Script Fragments | references/docs/confluence-cloud/features/script-fragments.md | https://docs.adaptavist.com/sr4cc/latest/features/script-fragments |

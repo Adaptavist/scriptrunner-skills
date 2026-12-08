@@ -10,6 +10,37 @@ Notes on our latest versions of the app.
 
 Check out release notes for the current year here. For other release notes, visit [Older Release Notes](older-release-notes.md).
 
+## 7 December 2026
+
+### New integration of AI and agents
+
+Review new AI updates for ScriptRunner for Confluence Cloud.
+
+#### Use Rovo with your instance
+
+You can now use Atlassian Rovo within ScriptRunner for Confluence Cloud to write scripts, answer ScriptRunner questions, and improve your Confluence automations.
+
+Warning: Rovo is turned on by default.
+
+Access Rovo in two ways:
+
+-   Select Ask Agent on any ScriptRunner screen:
+-   Select the Agent button on any code editor, and then select Open Agent:
+
+Once you open the agent, your chat screen looks like this:
+
+Learn more in [Rovo Integration](../features/ai-and-agents/rovo-integration.md).
+
+#### Restricting the Rovo agent
+
+Atlassian currently gives administrators limited controls over app agents, and there's no way to remove one from a site. We have submitted feedback to Atlassian asking for better controls.
+
+In the meantime, you can restrict the agent to specific people in Rovo Studio. Visit [Restricting the Rovo agent](https://docs.adaptavist.com/sr4cc/latest/features/ai-and-agents/rovo-integration#concept-shlt4hk9--en__section-381) to learn more.
+
+#### Connect your own agents
+
+Want your AI agent to help with ScriptRunner? With our [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server, agents like Claude Code, Codex, and ChatGPT can work with ScriptRunner for Confluence Cloud on your behalf. They can look through your setup, build and update configuration for you, and help work out why a script didn't behave. Learn more in [Connect AI Agents to ScriptRunner for Confluence Cloud with MCP](../features/ai-and-agents/connect-ai-agents-to-script-runner-for-confluence-cloud-with-mcp.md).
+
 ## 9 October 2026
 
 ### Data residency update

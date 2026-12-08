@@ -19,4 +19,5 @@ Quick links to feature topics:
 -   [Script Variables](../../features/script-variables.md)
 -   [Macros](../../features/macros.md)
 -   [Script Manager](../../features/script-manager.md)
+-   [AI and Agents](../../features/ai-and-agents.md)
 -   [Logging](../../features/logging.md)

@@ -14,7 +14,7 @@ Some methods take only a user token. `users.profile.set`, which sets a person's 
 
 ## Event types
 
-None known. Which event types the listener offers, interactive Block Actions and View Submission among them, is in `references/event-listener-setup/slack.md`.
+The platform drops any event whose `event` carries a `bot_id` before the script runs: a script never sees its own bot's messages, nor another app's. The check does not look inside `message_changed`, whose `bot_id` sits in `event.event.message`, so a script that handles edits checks that itself. Every `message.*` subscription delivers the same `message` event; `channel_type` says where it came from. Which event types the listener offers, interactive Block Actions and View Submission among them, is in `references/event-listener-setup/slack.md`.
 
 ## Verify before trusting
 

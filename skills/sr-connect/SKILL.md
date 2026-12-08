@@ -7,7 +7,7 @@ description: >-
     @sr-connect/cli. Use for any SRC, ScriptRunner Connect or Atlassian-integration question, and
     load references/ before running the CLI.
 metadata:
-    version: '1.29'
+    version: '1.30'
     minCliVersion: '0.8.0'
 ---
 
@@ -184,7 +184,7 @@ Source: https://docs.adaptavist.com/src/latest/workspaces/event-queues
 
 ### Packages
 
-Three classes. Core packages: `@sr-connect/convert`, `record-storage` and `trigger`, which every workspace has from the start, and the event libraries `@sr-connect/<app>`, which arrive with the listeners you create. Managed API packages, `@managed-api/<service>[-v<N>]-sr-connect`, arrive with the API connections you declare. Third-party NPM packages are added by hand. So declaring an API connection pulls its Managed API package into the workspace, and creating an event listener pulls in its app's event types, and neither needs a `package add` of its own. Adding one of those by hand is the exception, for when the workspace needs the Managed API or the event types but does not need to use the matching API connection or event listener directly: a Managed API wired to a Generic connector's API connection by passing its `connectionId`, or an app's event types used without its listener. Third-party libraries are always added by hand. All three classes are pinned at the version current when added and upgraded by hand; the one exception is `@sr-connect/runtime-types`, which tracks latest and cannot be changed. ESM imports only. Add `@types/<name>` beside a package without its own types. Packages built only for Node do not work; the runtime is a web-standards subset. The product's verified list is in `references/scripting.md`.
+Three classes. Core packages: `@sr-connect/convert`, `record-storage` and `trigger`, which every workspace has from the start, and the event libraries `@sr-connect/<app>`, which arrive with the listeners you create. Managed API packages, `@managed-api/<service>[-v<N>]-sr-connect`, arrive with the API connections you declare. Third-party NPM packages are added by hand. So declaring an API connection pulls its Managed API package into the workspace, and creating an event listener pulls in its app's event types, and neither needs a `package add` of its own. A workspace that already holds the library keeps its installed version when a new listener is created, so a script for an event type that only a newer version of the library has will not compile until `package update` is run on it. Adding one of those by hand is the exception, for when the workspace needs the Managed API or the event types but does not need to use the matching API connection or event listener directly: a Managed API wired to a Generic connector's API connection by passing its `connectionId`, or an app's event types used without its listener. Third-party libraries are always added by hand. All three classes are pinned at the version current when added and upgraded by hand; the one exception is `@sr-connect/runtime-types`, which tracks latest and cannot be changed. ESM imports only. Add `@types/<name>` beside a package without its own types. Packages built only for Node do not work; the runtime is a web-standards subset. The product's verified list is in `references/scripting.md`.
 
 Source: https://docs.adaptavist.com/src/latest/workspaces/package-manager
 

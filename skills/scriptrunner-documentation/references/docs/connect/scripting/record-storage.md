@@ -36,8 +36,14 @@ When you create a record-storage instance, you can set options globally. You can
 
 -   `scope` - Specifies the scope (available options are `team`, `workspace`, `environment` (default), and `invocation)`.
 -   `teamScope` - Specifies an additional scope as a random string that will be used to limit accessibility. It can only be specified if the team scope is used.
--   `retryOn429` - Options for automatic retry logic should the API request get rate limited, enabled by default.
--   `ttl` - Stands for "Time To Live" and allows you to specify how long (in seconds) the record will be accessible. After expiration, the record will be deleted, though the deletion may not occur immediately. This option is useful if you don't need to keep records around forever. Default: `undefined` (items are stored indefinitely).
+-   `retryOn429` -What happens when a call is rate-limited. It is an object with 3 settings:
+    -   `enabled`: Retries a rate-limited call automatically, waiting a little longer before each attempt. Default: `true`.
+        
+    -   `verbose`: Writes a warning to the console on every retry. Default: `true`.
+        
+    -   `maxRetries`: How many times a rate-limited call is retried before it fails. Default: no limit, so the call is retried until accepted. See [Rate limits](https://docs.adaptavist.com/src/latest/scripting/record-storage#record-storage-rate-limits--en) below.
+        
+-   `ttl` - Stands for "Time To Live" and allows you to specify how long (in seconds) the record will be accessible. Once it expires, the record reads back as `undefined`, `valueExists` returns `false`, and its key no longer appears in `getAllKeys`. This option is useful if you don't need to keep records around forever. Default: `undefined` (records are kept until you delete them). Records in the `invocation` scope always expire within 20 minutes, whatever `ttl` says
 -   `denyUpdateOverwrite` - By default, any update would overwrite the previous value. To disable this behavior and allow the update operation to fail if the record already exists, set this option to `true`. Default: `false`.
 -   `secure` - Use the `secure` option to store sensitive information. The secure option adds an additional layer of encryption to the default encryption AWS provided encryption at rest. Default: false.
 
@@ -73,13 +79,23 @@ import {
 
 Note: Since you cannot set default global (instance-level) options when using functions directly, you must explicitly specify options (if needed) on each function call as the last optional argument.
 
+## Record keys
+
+Record keys can contain letters, numbers, underscores (`_`) and dashes (`-`), and must be shorter than 1024 bytes. Any other character, such as `:`, `/`, `.` or a space, makes the call fail. To group related keys, join their parts with an underscore or a dash: `sync-cursor_PROJ`.
+
+Keys are not case-sensitive: `MyKey` and `mykey` are the same record, and `getAllKeys` returns keys in lower case.
+
 ## setValue
 
 The `setValue` method inserts or updates a record. If a record already exists, the value will be overwritten unless the `denyUpdateOverwrite` option is enabled.
 
-Note: ScriptRunner Connect automatically serializes record values, so you can be confident that they're the same when you store data and read back the values. This means you don't have to explicitly serialize values to JSON and back, but you can do it if required. Allowed record value types are `any JS object`, `string`, `number`, `boolean`, `Symbol`, `BigInt` or `any array`. Storing `undefined` or `null` is not allowed.
+Note:
 
-You also have the option to specify the type for the `getValue` method call to automatically have the returned values cast to the expected type.
+ScriptRunner Connect stores record values as JSON, so you don't have to convert them to JSON and back yourself. You can store any JavaScript object, string, number, boolean or array. Storing `undefined`, `null` or a function is not allowed.
+
+A value comes back as its JSON equivalent, which is not always the type you stored: a `Date` comes back as a string, and a `Map` or `Set` comes back as an empty object. Convert these to plain values before you store them.
+
+You can also give the `getValue` method a type, so that the value it returns has the type you expect.
 
 ## getValue
 
@@ -197,29 +213,55 @@ export default async function (event: any, context: Context): Promise<void> {
 
 ## Rate limits
 
-These API calls are [rate-limited](https://docs.adaptavist.com/src/latest/scripting/record-storage), meaning that if you exceed the allowed quota, the API call will get blocked and a status code 429 will be returned instead. By default, the `@sr-connect/record-storage` package automatically retries rate-limited API calls, which you can disable. By default, a warning message is emitted when the API call gets rate-limited, but you can disable this setting, too.
+Record storage calls are rate-limited. If you go over the allowed quota, the call is blocked and returns the status code 429. By default, the `@sr-connect/record-storage` package retries a rate-limited call automatically, waiting a little longer before each attempt, and writes a warning to the console on every retry. It keeps retrying until the call is accepted.
 
-Here is an example of how you can disable automatic retry logic and warning messages while manually catching 429 errors:
+Use the `retryOn429` option to change this:
+
+| Setting | What it does | Default |
+| --- | --- | --- |
+| `enabled` | Retries a rate-limited call automatically. Set it to `false` to fail on the first 429 instead. | `true` |
+| `verbose` | Writes a warning to the console on every retry. | `true` |
+| `maxRetries` | How many times a rate-limited call is retried before it fails with the 429 error. A whole number, `0` or more; `0` fails on the first 429 without retrying. | No limit |
+
+Set `maxRetries` when your script has to finish within a set time, or should give up and handle the error rather than wait. Leave it out to keep retrying until the call is accepted.
+
+Note: `maxRetries` needs version 1.2.0 or later of `@sr-connect/record-storage`. An older version ignores it and retries until the call is accepted. Update the package in your workspace's [package manager](https://docs.adaptavist.com/src/latest/workspaces/package-manager) before you use it.
+
+Here is an example that keeps automatic retries on, stops after five retries, turns off the warnings, and handles the error once the retries run out:
 
 ```
-import { RecordStorage } from "@sr-connect/record-storage-test";
+import { RecordStorage } from '@sr-connect/record-storage';
 
 export default async function (event: any, context: Context): Promise<void> {
-    // Create new Record Storage instance and overwrite default automatic retry options
+    // Create a new Record Storage instance with its own retry options
     const storage = new RecordStorage({
         retryOn429: {
-            enabled: false, // Disable automatic retry
-            verbose: false // Disable warning messages on automatic retries
+            enabled: true, // Retry rate-limited calls automatically (the default)
+            maxRetries: 5, // Give up after 5 retries
+            verbose: false // Don't write a warning on every retry
         }
     });
 
     try {
-        // You can also specify `retryOn429` options individually on a function level which will overwrite global (instance level) settings
-        const value = await storage.getValue('KEY');
+        // You can also set `retryOn429` on a single call. It is merged with the instance options, so this call
+        // retries up to 10 times and keeps the other settings above
+        const value = await storage.getValue('KEY', { retryOn429: { maxRetries: 10 } });
     } catch (e) {
         if (e instanceof ServiceError && e.errorCode === 429) {
-            // Do something when API call was rate limited
+            // Still rate limited after every retry
         }
     }
 }
 ```
+
+To turn automatic retries off and handle every 429 yourself, set `enabled` to `false`:
+
+```
+const storage = new RecordStorage({
+    retryOn429: {
+        enabled: false // Fail on the first 429
+    }
+});
+```
+
+Tip: When a script writes many records in a loop, set `verbose` to `false`. Each retry warning is a line in the [console log](https://docs.adaptavist.com/src/latest/workspaces/console-log), and a burst of retries can fill it up.

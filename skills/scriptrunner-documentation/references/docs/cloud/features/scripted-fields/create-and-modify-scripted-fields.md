@@ -81,6 +81,10 @@ When you create a new scripted field that uses custom fields and attempt to add 
         
     
 
+Tip:
+
+A scripted field should only calculate and return a value. You should not use it to update the work item or any of its other fields. If you need to update fields when a work item changes, use a [script listener](https://docs.adaptavist.com/sr4jc/latest/features/script-listeners#what-are-script-listeners--en) instead.
+
 ## Edit a Scripted Field
 
 1.  Navigate to ScriptRunner > Scripted Fields.

@@ -33,11 +33,13 @@ As a result of [Atlassian's Transition to Forge Events and Missing Event Propert
 
 A listener is an automated procedure or function in ScriptRunner that waits (or listens) for a specific event to occur in Jira and then carries out an action if the event occurs. Listeners sit on your instance and wait for a [webhook event](https://developer.atlassian.com/cloud/jira/platform/webhooks/) to happen before executing the listener script. Webhooks are triggered after an action has occurred in Jira, such as when a space is created or a work item is updated.
 
-Note: Script Listeners that trigger Scripted Fields, and vice versa
+Note: How script listeners and scripted fields trigger each other
 
-[Scripted Fields](scripted-fields.md) work items are updated after a script is executed, triggering an `issue_updated` webhook event in Jira. This event is sent to ScriptRunner, but does not cause the script to run again or trigger any associated script listeners configured for work item update events.
+When a work item is updated, Jira sends ScriptRunner an `issue_updated` event. What happens next depends on what made the change:
 
-Script Listeners that update work items will trigger an `issue_updated` webhook event in Jira, which is then sent to ScriptRunner. If scripted fields are configured for the updated work items, they execute once, updating the work item and triggering another `issue_updated` webhook event without requiring any further processing.
+-   ScriptRunner saves a scripted field's value. ScriptRunner ignores the resulting event. It doesn't run the [scripted field](https://docs.adaptavist.com/sr4jc/latest/features/scripted-fields#what-are-scripted-fields--en) again, and it doesn't run any script listeners set up for work item update events.
+-   A script listener updates a work item. Any scripted fields on that work item run once. Their update sends one more `issue_updated` event, and ScriptRunner ignores it.
+-   A scripted field's script updates the work item itself, for example by setting another field. Jira treats this as a normal update. Script listeners for work item updates run, and the scripted fields on the work item are calculated again. That can repeat in a loop, so ScriptRunner stops the scripted field after two runs.
 
 ## How to use Script Listeners
 

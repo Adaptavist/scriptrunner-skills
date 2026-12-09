@@ -27,3 +27,7 @@ The Migration Agent has many research and validation capabilities, these are a f
 -   Bases solutions on verified, up-to-date information
 
 Note: The Migration Agent prioritizes HAPI (the Cloud-specific DSL) over direct REST API calls, which is crucial for Cloud development.
+
+## Permissions
+
+Learn more about organisation, chat, and project [permissions](permissions.md).

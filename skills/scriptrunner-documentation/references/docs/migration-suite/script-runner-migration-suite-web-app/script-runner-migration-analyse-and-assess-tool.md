@@ -23,3 +23,7 @@ If you are on a version older than 8.54 or 9.19, you only need to update to the 
 -   If you're on version 9.x, update to the latest 9.x release.
 
 If you would like JQL functions to appear in your analysis, use ScriptRunner for Jira version 9.46.0 or above.
+
+## Permissions
+
+Learn more about organisation, project, and chat [permissions](permissions.md) here.

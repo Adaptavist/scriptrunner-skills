@@ -8664,6 +8664,16 @@
     "title": "Tutorials"
   },
   {
+    "docId": "doc-sms-4413eead-be16-40d9-bc54-448acd391a10-2e0f7dcc522c676c",
+    "hierarchy": [],
+    "pageId": "4413eead-be16-40d9-bc54-448acd391a10-2e0f7dcc522c676c",
+    "platform": "migration-suite",
+    "relativePath": "references/docs/migration-suite/uncategorized/c/contact-us.md",
+    "sourceUrl": "https://docs.adaptavist.com/sms/latest/contact-us",
+    "spaceKey": "SMS",
+    "title": "Contact Us"
+  },
+  {
     "docId": "doc-sms-66a077a4-3632-49eb-b78a-5dde0d43425f-a50f36cf4ce1ed93",
     "hierarchy": [],
     "pageId": "66a077a4-3632-49eb-b78a-5dde0d43425f-a50f36cf4ce1ed93",
@@ -8708,18 +8718,6 @@
     "title": "Best Practices"
   },
   {
-    "docId": "doc-sms-4413eead-be16-40d9-bc54-448acd391a10-5d820a15d0ed0ef3",
-    "hierarchy": [
-      "ScriptRunner Dev and Deployment Tool"
-    ],
-    "pageId": "4413eead-be16-40d9-bc54-448acd391a10-5d820a15d0ed0ef3",
-    "platform": "migration-suite",
-    "relativePath": "references/docs/migration-suite/script-runner-dev-and-deployment-tool/contact-us.md",
-    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-dev-and-deployment-tool#contact-us--en",
-    "spaceKey": "SMS",
-    "title": "Contact Us"
-  },
-  {
     "docId": "doc-sms-802300e9-b32c-4b8a-83fd-4bf70c94d007-971fc99a4f67ba79",
     "hierarchy": [
       "ScriptRunner Dev and Deployment Tool"
@@ -8754,12 +8752,14 @@
     "title": "ScriptRunner Migration Suite Changelog"
   },
   {
-    "docId": "doc-sms-c931ad72-10c6-46f5-9dbd-9abd9f2cc2fa-b013d35a5f01c274",
-    "hierarchy": [],
-    "pageId": "c931ad72-10c6-46f5-9dbd-9abd9f2cc2fa-b013d35a5f01c274",
+    "docId": "doc-sms-c931ad72-10c6-46f5-9dbd-9abd9f2cc2fa-948bdaa806f69506",
+    "hierarchy": [
+      "ScriptRunner Migration Suite Changelog"
+    ],
+    "pageId": "c931ad72-10c6-46f5-9dbd-9abd9f2cc2fa-948bdaa806f69506",
     "platform": "migration-suite",
-    "relativePath": "references/docs/migration-suite/uncategorized/s/script-runner-migration-suite-version-2-release-notes.md",
-    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-version-2-release-notes",
+    "relativePath": "references/docs/migration-suite/script-runner-migration-suite-changelog/script-runner-migration-suite-version-2-release-notes.md",
+    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-changelog/scriptrunner-migration-suite-version-2-release-notes",
     "spaceKey": "SMS",
     "title": "ScriptRunner Migration Suite Version 2 Release Notes"
   },
@@ -8822,6 +8822,18 @@
     "title": "Migrate from Version 1 to Version 2"
   },
   {
+    "docId": "doc-sms-898e4488-0d6c-4ed5-8584-3ebdf1f5ad18-cb8a9eb6a4ae8c7a",
+    "hierarchy": [
+      "ScriptRunner Migration Suite Web App"
+    ],
+    "pageId": "898e4488-0d6c-4ed5-8584-3ebdf1f5ad18-cb8a9eb6a4ae8c7a",
+    "platform": "migration-suite",
+    "relativePath": "references/docs/migration-suite/script-runner-migration-suite-web-app/permissions.md",
+    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/permissions",
+    "spaceKey": "SMS",
+    "title": "Permissions"
+  },
+  {
     "docId": "doc-sms-29837e70-d4f9-4b04-9a04-d173231ad796-415e9e230c84cbe5",
     "hierarchy": [
       "ScriptRunner Migration Suite Web App"
@@ -8832,6 +8844,19 @@
     "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/projects",
     "spaceKey": "SMS",
     "title": "Projects"
+  },
+  {
+    "docId": "doc-sms-a5834951-4059-40ea-8019-656d712ca649-bb0ae984ada96011",
+    "hierarchy": [
+      "ScriptRunner Migration Suite Web App",
+      "Projects"
+    ],
+    "pageId": "a5834951-4059-40ea-8019-656d712ca649-bb0ae984ada96011",
+    "platform": "migration-suite",
+    "relativePath": "references/docs/migration-suite/script-runner-migration-suite-web-app/projects/add-or-remove-user-to-organization.md",
+    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/projects#concept-1291--en",
+    "spaceKey": "SMS",
+    "title": "Add or Remove User to Organization"
   },
   {
     "docId": "doc-sms-2861da61-80f2-455f-afc7-06cae46396d2-b900336a0eb0c7ea",
@@ -8883,19 +8908,6 @@
     "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/scriptrunner-migration-agent/best-practices",
     "spaceKey": "SMS",
     "title": "Best Practices"
-  },
-  {
-    "docId": "doc-sms-4413eead-be16-40d9-bc54-448acd391a10-564c3678ec670f42",
-    "hierarchy": [
-      "ScriptRunner Migration Suite Web App",
-      "ScriptRunner Migration Agent"
-    ],
-    "pageId": "4413eead-be16-40d9-bc54-448acd391a10-564c3678ec670f42",
-    "platform": "migration-suite",
-    "relativePath": "references/docs/migration-suite/script-runner-migration-suite-web-app/script-runner-migration-agent/contact-us.md",
-    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/scriptrunner-migration-agent/contact-us",
-    "spaceKey": "SMS",
-    "title": "Contact Us"
   },
   {
     "docId": "doc-sms-1d6f889e-496b-4c46-bb3b-e189920ba4c8-ca71fbeb01f66759",
@@ -8973,19 +8985,6 @@
     "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/scriptrunner-migration-analyse-and-assess-tool/bulk-convert-your-scripts",
     "spaceKey": "SMS",
     "title": "Bulk Convert Your Scripts"
-  },
-  {
-    "docId": "doc-sms-4413eead-be16-40d9-bc54-448acd391a10-783f64a5502c528c",
-    "hierarchy": [
-      "ScriptRunner Migration Suite Web App",
-      "ScriptRunner Migration Analyse and Assess Tool"
-    ],
-    "pageId": "4413eead-be16-40d9-bc54-448acd391a10-783f64a5502c528c",
-    "platform": "migration-suite",
-    "relativePath": "references/docs/migration-suite/script-runner-migration-suite-web-app/script-runner-migration-analyse-and-assess-tool/contact-us.md",
-    "sourceUrl": "https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/scriptrunner-migration-analyse-and-assess-tool/contact-us",
-    "spaceKey": "SMS",
-    "title": "Contact Us"
   },
   {
     "docId": "doc-sms-91ddfb48-0888-443c-8630-e8dff132494c-f8dc93ae2e714491",

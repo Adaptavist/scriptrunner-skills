@@ -14,9 +14,13 @@ To see your projects or create a new one, navigate to Projects on the left-hand 
 
 1.  Select \+ Create Project in the upper right-hand corner of the _Projects_ page.
 2.  Enter your Project Name.
-3.  Select the Visibility. Your options are _Shared with organisation_ or _Only me_. You can choose to share it later.
+3.  Select the Visibility. Your options are Private, Organisation, or Specific People. You can choose to share it later.
+    
+    If you choose Organisation or Specific People, you need to assign Editor or Viewer roles to the organisation or users. You can only assign the Admin role to Specific People.
     
     Warning: You cannot share your Project with an organisation you are not a member of. Learn more in the [Switch Between Organisations](https://docs.adaptavist.com/sms/latest/scriptrunner-migration-suite-web-app/projects/switch-between-organisations) documentation.
+    
+    Learn more about [permissions here](permissions.md).
     
 4.  Select Create Project.
 
@@ -35,34 +39,3 @@ Check out [Migration Agent](script-runner-migration-agent.md) for more informati
 Select Analysis runs to upload a zip file of your instance to analyze or to view all analysis related to the project. Check out the [Assess and Analyse Tool](script-runner-migration-analyse-and-assess-tool.md) for more information about what to find in an analysis.
 
 Select See details to view the [data analyzed](script-runner-migration-analyse-and-assess-tool/use-the-analyse-and-assess-tool.md) for each instance.
-
-## Add or Remove User to Organization
-
-Learn how to add or remove users from your organization using the Members and support form options.
-
-### Add a user
-
-If you need to add a user to your organization that is not a part of your company domain, follow these steps:
-
-1.  Switch to your organization.
-    
-2.  Select Members.
-    
-3.  Select Invite a Member.
-    
-4.  Fill out the support form that appears.
-    
-5.  Confirm that you have permission to share the user's email address.
-    
-6.  Select Send.
-    
-
-After your form is submitted, someone will review it and add the person to your organization, if approved. You are notified, and the person can then log in.
-
-### Remove a user
-
-Follow the same steps as above but select Remove a member on step 3.
-
-The support form is not as detailed. You just need the Work email and Company domain to be removed from:
-
-Once your support form is approved, the user will be removed from your organization.

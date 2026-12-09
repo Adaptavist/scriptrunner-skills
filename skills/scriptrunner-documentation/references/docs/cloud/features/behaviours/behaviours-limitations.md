@@ -6,6 +6,8 @@
 - Doc ID: doc-sr4jc-72b17a77-a09b-483b-947a-a0516635e997-7a48df4c926903b5
 - Source: https://docs.adaptavist.com/sr4jc/latest/features/behaviours#behaviours-limitations--en
 
+Note: As more capabilities become available in the UI Modifications API, more functionality can be built in ScriptRunner's Behaviours feature. We are actively enhancing this feature by integrating new capabilities as Atlassian releases them.
+
 Atlassian created an API called [UI Modifications](https://developer.atlassian.com/platform/forge/custom-ui-jira-bridge/uiModifications/) on the Forge platform, which made it possible for ScriptRunner to build Behaviours.
 
 ScriptRunner for Jira Cloud Behaviours relies upon Atlassian's UI Modifications REST API. We register UI Modifications for each ScriptRunner Behaviour; however, there are certain limitations set by Atlassian, including:
@@ -34,7 +36,18 @@ Some other points worth noting about Behaviour scripts:
 -   Both company-managed and team-managed Jira spaces support Behaviours; however, business spaces (a subset of team-managed or JWM spaces) support the Global Issue Create (GIC) or Create view type only. Refer to [Behaviours Supported Fields and Products](https://docs.adaptavist.com/sr4jc/latest/features/behaviours/behaviours-supported-fields-and-products) for details.
 -   In Behaviours, some Jira-native system fields can be custom field types. An example of this is the Labels field, which is a Jira-native system field. Only Jira-native system fields are supported, so your Behaviours may not function correctly if you have created a custom field of _type_ Labels.
 
-Note: As more capabilities become available in the UI Modifications API, more functionality can be built in ScriptRunner's Behaviours feature. We are actively enhancing this feature by integrating new capabilities as Atlassian releases them.
+Additional considerations for Behaviour scripts and Forms:
+
+-   Behaviours is built on Atlassian's [UI Modifications API](https://developer.atlassian.com/platform/forge/understanding-ui-modifications/). UI Modifications works with Jira fields as they are rendered on a [supported view](https://docs.adaptavist.com/sr4jc/latest/features/behaviours/behaviours-supported-fields-and-products). When you move a field into a Form, the portal stops rendering the Jira field and Forms renders its own question instead. As a result, there is no UI Modifications field for `getFieldById()` to bind to, so the call silently fails.
+    
+-   Linking a Form field to an existing Jira custom field does not change this behavior. The link only maps the answer to the Jira field when the form is submitted; it does not restore the Jira field to the portal screen. Refer to [Atlassian's documentation](https://support.atlassian.com/jira-service-management-cloud/docs/what-are-form-fields-and-jira-fields/) for more information.
+    
+-   If you want to:
+    
+    -   Set, hide, or validate a field live on the portal create view, then keep the field on the request form, not inside a Form.
+        
+    -   Read or write form answers from a script, at any time, then use the [Forms REST API](https://developer.atlassian.com/cloud/forms/rest/).
+        
 
 ## Related content
 

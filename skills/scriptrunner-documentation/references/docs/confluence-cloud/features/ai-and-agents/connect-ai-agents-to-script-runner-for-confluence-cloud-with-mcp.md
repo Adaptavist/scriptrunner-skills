@@ -51,7 +51,7 @@ Tip: Changed your mind? You can switch it off any time with Disable tools on the
     1.  Run these two commands:
         
         ```
-        codex mcp add scriptrunner-confluence -url https://mcp.atlassian.com/forge/4c36d851-908f-451b-88e0-b23043dc0df2
+        codex mcp add scriptrunner-confluence --url https://mcp.atlassian.com/forge/4c36d851-908f-451b-88e0-b23043dc0df2
         codex mcp login scriptrunner-confluence
         ```
         

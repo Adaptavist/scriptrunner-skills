@@ -119,7 +119,7 @@ get(projectUrl).asObject(Map).body['name']
 
 ### Unirest
 
-The HTTP library provided by ScriptRunner is [Unirest](https://developer.atlassian.com/server/bitbucket/how-tos/command-line-rest/). Unirest is a simple, lightweight library that makes interacting with REST APIs simple and straightforward. It was chosen due to the minimal dependencies (based on Apache HTTP Client 4.5), flexibility (JSON mapping support is built in and object mapping provided by [Jackson](https://en.wikipedia.org/wiki/Jackson_\(API\))) and the clarity of API.
+The HTTP library provided by ScriptRunner is [Unirest](https://kong.github.io/unirest-java/). Unirest is a simple, lightweight library that makes interacting with REST APIs simple and straightforward. It was chosen due to its small footprint, its built-in JSON mapping (object mapping is provided by [Jackson](https://en.wikipedia.org/wiki/Jackson_\(API\))) and the clarity of its API.
 
 `Unirest`, `Unirest.get`, `Unirest.post`, `Unirest.put`, `Unirest.head` and `Unirest.options` are included in all scripts as `import static` which means no imports are needed in order to make HTTP requests. The base url to the ScriptRunner authentication proxy is filled in along with the authentication headers so making REST calls is as simple as copying and pasting from the [Jira REST documentation](https://developer.atlassian.com/cloud/jira/platform/rest/).
 

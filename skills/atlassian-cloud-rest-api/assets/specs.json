@@ -20,7 +20,7 @@
   {
     "description": "Confluence Cloud REST API v2 for pages, blogposts, spaces, attachments, comments, labels, content properties, tasks, whiteboards, databases, and other current Confluence resources.",
     "fileName": "confluence-cloud-v2-openapi.json",
-    "operationCount": 252,
+    "operationCount": 258,
     "pathPrefix": "/wiki/api/v2/",
     "schemaCount": 221,
     "sourceUrl": "https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json",

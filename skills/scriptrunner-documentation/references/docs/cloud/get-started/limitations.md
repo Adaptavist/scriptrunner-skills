@@ -71,19 +71,19 @@ You cannot import external libraries as this is not supported. Whilst you can im
     
 -   org.apache.groovy:groovy-xml:4.0.28
     
--   com.fasterxml.jackson.core:jackson-core:2.17.2
+-   com.fasterxml.jackson.core:jackson-core:2.22.4
     
--   com.fasterxml.jackson.core:jackson-annotations:2.17.2
+-   com.fasterxml.jackson.core:jackson-annotations:2.22.4
     
--   com.fasterxml.jackson.core:jackson-core:2.17.2
+-   com.fasterxml.jackson.core:jackson-core:2.22.4
     
--   com.fasterxml.jackson.core:jackson-databind:2.17.2
+-   com.fasterxml.jackson.core:jackson-databind:2.22.4
     
--   com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.17.2
+-   com.fasterxml.jackson.datatype:jackson-datatype-jdk8:2.22.4
     
--   com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2
+-   com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.22.4
     
--   com.fasterxml.jackson.module:jackson-module-jaxb-annotations:2.17.2
+-   com.fasterxml.jackson.module:jackson-module-jaxb-annotations:2.22.4
     
 -   io.github.openunirest:unirest-java:2.2.10
     

@@ -19,7 +19,7 @@
 - `references/specs/confluence-cloud-v2-openapi.json`
   - Product: Confluence Cloud REST API v2
   - Common paths: `/wiki/api/v2/...`
-  - Operations: 252
+  - Operations: 258
   - Schemas: 221
   - Source: https://dac-static.atlassian.com/cloud/confluence/openapi-v2.v3.json
   - Summary: Confluence Cloud REST API v2 for pages, blogposts, spaces, attachments, comments, labels, content properties, tasks, whiteboards, databases, and other current Confluence resources.

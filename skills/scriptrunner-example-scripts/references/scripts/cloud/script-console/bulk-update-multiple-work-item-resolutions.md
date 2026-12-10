@@ -20,6 +20,7 @@ I can use this script to update the resolution of all these work items to their 
 
 * You can use this code as part of a larger script to update the work items resolution based on additional logic.
 * You can look up the available resolution names in "Jira Settings" > "WORK ITEM ATTRIBUTES" > "Resolutions".
+* The transition must have a screen with the Resolution field on it. Jira only accepts fields that are on the transition screen, so without one each transition fails with an HTTP 400 error.
 
 ## Script
 

@@ -27,6 +27,8 @@ We have summarized below some of the most important information regarding Script
 
 We advise all customers with a Cloud firewall to ensure that access to the `*. connect.product.adaptavist.com` wildcard URL is permitted.
 
+Note: As part of moving ScriptRunner for Jira Cloud from Atlassian Connect to Forge, the word `connect` in the wildcard URL is a legacy naming convention that remains in use, even though we have now fully migrated from Connect to Forge.
+
 If your firewall policy does not support dns resolution to `*. connect.product.adaptavist.com` , you can add the AWS IP ranges here: [https://ip-ranges.amazonaws.com/ip-ranges.json](https://ip-ranges.amazonaws.com/ip-ranges.json). The range is particularly large, but you can filter the AWS IP ranges down to:
 
 -   'EC2' service, and further down to IPv4 only if you do not need IPv6.

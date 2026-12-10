@@ -39,7 +39,7 @@ When a work item is updated, Jira sends ScriptRunner an `issue_updated` event. W
 
 -   ScriptRunner saves a scripted field's value. ScriptRunner ignores the resulting event. It doesn't run the [scripted field](https://docs.adaptavist.com/sr4jc/latest/features/scripted-fields#what-are-scripted-fields--en) again, and it doesn't run any script listeners set up for work item update events.
 -   A script listener updates a work item. Any scripted fields on that work item run once. Their update sends one more `issue_updated` event, and ScriptRunner ignores it.
--   A scripted field's script updates the work item itself, for example by setting another field. Jira treats this as a normal update. Script listeners for work item updates run, and the scripted fields on the work item are calculated again. That can repeat in a loop, so ScriptRunner stops the scripted field after two runs.
+-   A scripted field's script updates the work item itself, for example by setting another field. Jira treats this as a normal update. Script listeners for work item updates run, and the scripted fields on the work item are calculated again. That can repeat in a loop, so ScriptRunner stops the scripted field.
 
 ## How to use Script Listeners
 

@@ -7,7 +7,7 @@ description: >-
     @sr-connect/cli. Use for any SRC, ScriptRunner Connect or Atlassian-integration question, and
     load references/ before running the CLI.
 metadata:
-    version: '1.31'
+    version: '1.33'
     minCliVersion: '0.8.0'
 ---
 
@@ -259,7 +259,7 @@ Source: https://docs.adaptavist.com/src/latest/observability
 
 ### Security
 
-AWS, in EU Ireland or US Oregon, chosen at signup; data stays in the chosen region, with two exceptions: backup copies are also kept in a second region in the same jurisdiction (EU backups stay in the EU, US backups in the US), and a US account's details (name, email, company name and, when paying by card, card details) are also stored in the EU. Credentials encrypted with AWS KMS AES-256-GCM, TLS 1.2 in transit. Scripts run in fresh V8 isolates; enhanced isolation gives a tenant its own compute, at the price of more cold starts. ISO 27001, SOC 2 Type 2, GDPR, CREST-tested, Bugcrowd bounty. The embedded AI agent in the web app uses Anthropic models; its calls to the model are not bound to the chosen region, while its chats and files are stored there. The legacy AI assistant, which some teams still see, uses OpenAI models. ScriptRunner Connect trains no AI models on your data.
+AWS, in EU Ireland or US Oregon, chosen at signup; data stays in the chosen region, with two exceptions: backup copies are also kept in a second region in the same jurisdiction (EU backups stay in the EU, US backups in the US), and a US account's details (name, email, company name and, when paying by card, card details) are also stored in the EU. Credentials encrypted with AWS KMS AES-256-GCM, TLS 1.2 in transit. Scripts run in fresh V8 isolates; enhanced isolation gives a tenant its own compute, at the price of more cold starts. ISO 27001, SOC 2 Type 2, GDPR, CREST-tested, Bugcrowd bounty. The embedded AI agent in the web app uses Anthropic models on ScriptRunner Connect's key, unless a Super Admin gives the team its own Anthropic or OpenAI API key (Team settings, AI agent tab), which then runs every chat in that team, billed by the provider to the key's owner; its calls to the model are not bound to the chosen region, while its chats and files are stored there. The legacy AI assistant, which some teams still see, uses OpenAI models. ScriptRunner Connect trains no AI models on your data.
 
 Source: https://docs.adaptavist.com/src/latest/security
 

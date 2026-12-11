@@ -1,6 +1,6 @@
 # ServiceNow
 
-Listener type WEBHOOK, 1 event type: "Generic Event". ServiceNow has no webhooks; the web application's setup dialog generates a server script that creates a REST Message and a Business Rule in the instance, and the Business Rule posts to the webhook URL. Snapshot 2026-09-14 from that dialog, cross-checked the same day against https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/outbound-rest/task/t_ConfiguringARESTMessage.html, the RESTMessageV2 reference and the Business Rules concept page in the same docs bundle.
+Listener type WEBHOOK, 1 event type: "Generic Event". ServiceNow has no webhooks; the web application's setup dialog generates a server script that creates a REST Message and a Business Rule in the instance, and the Business Rule posts to the webhook URL. Snapshot 2026-12-11 from that dialog, whose labels were checked against a ServiceNow instance on 2026-12-11; earlier cross-check 2026-09-14 against https://www.servicenow.com/docs/bundle/yokohama-api-reference/page/integrate/outbound-rest/task/t_ConfiguringARESTMessage.html, the RESTMessageV2 reference and the Business Rules concept page in the same docs bundle.
 
 ## Before you hand over
 
@@ -22,7 +22,7 @@ In the setup dialog:
 
 1. "Table": the table whose records fire the listener, `incident` by default. Any table name works.
 2. Operations: "Insert" is pre-ticked; add "Update", "Delete" or "Query" as the integration needs. Query is almost never wanted; it fires on every read.
-3. "Parameters": the properties the payload will carry. The defaults are a title, the acting user's sys_id, the record's display value and its sys_id; "Add custom parameters" adds a property whose value is a server-side expression such as `current.short_description`. Add every field the SRC script will need.
+3. "Parameters": the properties the payload will carry. The defaults are `title`, `user` (the acting user's sys_id) and `trigger` (the record's display value); a fourth predefined one, `incident`, adds the record's sys_id. If a Business Rule's script sets `incident` to `current.table_sys_id`, it sends `"undefined"`; replace it with `current.getUniqueValue()`. "Add custom parameters" adds a property whose value is a server-side expression such as `current.short_description`. Add every field the SRC script will need.
 4. "Generate script", copy the script.
 
 In ServiceNow:
@@ -42,10 +42,7 @@ Nothing in the generated script, and nothing to add for this listener type: a Se
 
 ## Known differences from the setup dialog
 
-- The dialog's navigation path "System Web Services > Outbound > REST Message" has an "Outbound" level the current docs do not show; the list URL and the search box find it either way.
-- `sys.scripts.modern.do` is the new Scripts - Background UI and is not in the docs, which name the module only; `sys.scripts.do` still opens the older one.
-- The dialog describes the Business Rule's condition only under "How to update Business Rule (Advanced)"; it is the filter and belongs in the block.
-- The dialog adds no header; the REST Message supports one, which matters only behind a Generic listener.
+None at the snapshot date.
 
 ## Verify before trusting
 

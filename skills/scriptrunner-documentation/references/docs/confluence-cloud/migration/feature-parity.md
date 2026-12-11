@@ -91,6 +91,7 @@ In ScriptRunner for Confluence Data Center, the following built-in macros can be
 -   [CQL Search](https://docs.adaptavist.com/db/organizations/adaptavist/repositories/production/content/documents/Adaptavist_Content/ScriptRunner/ScriptRunner_for_Confluence_Cloud_SR4CC/topics/cql_search_macro.dita)
 -   [Create Page](../features/macros/built-in-macros/create-page.md)
 -   [Include Version](../features/macros/built-in-macros/include-version.md)
+-   [Includes Report](../features/macros/built-in-macros/includes-report.md)
 -   [Markdown](../features/macros/built-in-macros/markdown.md)
 -   [Page Info](../features/macros/built-in-macros/page-info.md)
 -   [Version History](../features/macros/built-in-macros/version-history.md)
@@ -105,7 +106,7 @@ In ScriptRunner for Confluence Cloud, they cannot be disabled and are always ena
 | Create Page |  | Cloud documenation link: [Create Page](../features/macros/built-in-macros/create-page.md). This macro is always enabled in ScriptRunner for Confluence Cloud. Please see the note above for more information. |
 | Custom Macro |  | Cloud documentation link: [Custom Macro](../features/macros/custom-macros.md). You can create _Custom Macros_ in ScriptRunner for Confluence Cloud; however, they currently cannot contain dynamic content like they can in Data Center.<br>🚀 If you'd like to use dynamic content in _Custom Macros_, [Vote Here!](https://scriptrunner-for-confluence-cloud.nolt.io/14) |
 | Include Versions |  | Cloud documentation link: [Include Version](../features/macros/built-in-macros/include-version.md). Use the Include Version macro to choose a specific version of the page to display. |
-| Include Reports |  | This relies on the _Include Versions_ macro functionality, explained in the cell above. Vote on that macro if you'd like this feature. |
+| Include Reports |  | Cloud documentation link: [Includes Report](../features/macros/built-in-macros/includes-report.md). Use the Includes Report macro with the [Include Versions](../features/macros/built-in-macros/include-version.md) macro to track where pages are used, compare diffs, and update all included pages to the latest version. |
 | Markdown |  | Cloud documenation link: [Markdown](https://docs.adaptavist.com/sr4c/latest/features/macros/built-in-macros/markdown). This macro is always enabled in ScriptRunner for Confluence Cloud. Please see the note above for more information. |
 | Mugshot Gallery |  | Out-of-the-box Confluence Cloud offers the [_Profile Picture_ macro](https://support.atlassian.com/confluence-cloud/docs/insert-the-profile-picture-macro/) to show the image of a user and the [_User List_ macro](https://confluence.atlassian.com/doc/user-list-macro-139546.html) to show the members of a user group. You can use these two macros in place of the _Mugshot Gallery_ macro. |
 | Page Info |  | Cloud documentation link: [Page Info](../features/macros/built-in-macros/page-info.md) . The feature functions the same between Data Center and Cloud, but Data Center supports the _Tiny URL_ value for the Information Type field. This macro is always enabled in ScriptRunner for Confluence Cloud. Please see the note above for more information. |

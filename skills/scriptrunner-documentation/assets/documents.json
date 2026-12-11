@@ -2298,6 +2298,20 @@
     "title": "Include Version"
   },
   {
+    "docId": "doc-sr4cc-5272f22f-6f7e-4a9a-bb77-c91293165d32-6c23a9291232ff07",
+    "hierarchy": [
+      "Features",
+      "Macros",
+      "Built-In Macros"
+    ],
+    "pageId": "5272f22f-6f7e-4a9a-bb77-c91293165d32-6c23a9291232ff07",
+    "platform": "confluence-cloud",
+    "relativePath": "references/docs/confluence-cloud/features/macros/built-in-macros/includes-report.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4cc/latest/features/macros/built-in-macros/includes-report",
+    "spaceKey": "SR4CC",
+    "title": "Includes Report"
+  },
+  {
     "docId": "doc-sr4cc-1d5127f9-a285-442e-9eca-cb3c65bfaa06-ca4832e4b31b132c",
     "hierarchy": [
       "Features",

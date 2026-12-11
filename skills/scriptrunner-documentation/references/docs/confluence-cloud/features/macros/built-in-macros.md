@@ -13,6 +13,7 @@ Learn about built-in macros, which are included in ScriptRunner for Confluence C
 -   [CQL Search](built-in-macros/cql-search.md)
 -   [Create Page](built-in-macros/create-page.md)
 -   [Include Version](built-in-macros/include-version.md)
+-   [Includes Report](built-in-macros/includes-report.md)
 -   [Markdown](built-in-macros/markdown.md)
 -   [Page Info](built-in-macros/page-info.md)
 -   [Version History](built-in-macros/version-history.md)

@@ -1,6 +1,6 @@
 # Confluence Cloud Documentation Index
 
-Total pages: 112
+Total pages: 113
 
 | Title | Path | Source |
 | --- | --- | --- |
@@ -58,6 +58,7 @@ Total pages: 112
 | HAPI | references/docs/confluence-cloud/uncategorized/h/hapi.md | https://docs.adaptavist.com/sr4cc/latest/hapi |
 | HAPI Changelog | references/docs/confluence-cloud/release-notes/hapi-changelog.md | https://docs.adaptavist.com/sr4cc/latest/release-notes/hapi-changelog |
 | Include Version | references/docs/confluence-cloud/features/macros/built-in-macros/include-version.md | https://docs.adaptavist.com/sr4cc/latest/features/macros/built-in-macros/include-version |
+| Includes Report | references/docs/confluence-cloud/features/macros/built-in-macros/includes-report.md | https://docs.adaptavist.com/sr4cc/latest/features/macros/built-in-macros/includes-report |
 | Initial Release | references/docs/confluence-cloud/release-notes/older-release-notes/initial-release.md | https://docs.adaptavist.com/sr4cc/latest/release-notes/older-release-notes/initial-release |
 | Installation | references/docs/confluence-cloud/get-started/installation.md | https://docs.adaptavist.com/sr4cc/latest/get-started/installation |
 | Introduction to Groovy | references/docs/confluence-cloud/scripting-resources/introduction-to-groovy.md | https://docs.adaptavist.com/sr4cc/latest/scripting-resources#introduction-to-groovy--en |

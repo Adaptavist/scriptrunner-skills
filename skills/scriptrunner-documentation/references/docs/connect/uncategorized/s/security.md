@@ -92,17 +92,20 @@ ScriptRunner Connect has an AI agent built into the web app, the embedded agent.
 ### The embedded agent
 
 -   Models
-    -   The embedded agent uses Anthropic's Claude models. You pick the model for each task.
+    -   The embedded agent uses Anthropic's Claude models. You pick the model for each task. If a Super Admin has given your team its [own Anthropic or OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key), the agent uses that provider's models instead, and you pick from the models a Super Admin allowed.
 -   When it runs
     -   The embedded agent is available to every team, and it runs only when a member starts a task. A Super Admin can turn it off for the whole team in Team settings > AI agent.
--   What is sent to Anthropic?
+-   What is sent to the model's provider?
     -   Your messages, the files you attach, and what the agent reads to do the work. Scripts, workspace settings and invocation, console and HTTP logs, which can contain data from the systems your integrations connect to. The agent cannot read connector credentials or the values of _Password_ parameters. With limited access, it reads other parameter values only once you approve.
 -   Where is it processed?
-    -   Calls to the model are not bound to your ScriptRunner Connect region: Anthropic routes them through its global data centres, mainly in the US. Your tasks and attached files are stored in your ScriptRunner Connect region.
+    -   Calls to the model are not bound to your ScriptRunner Connect region: the provider routes them through its own data centres. Anthropic's are mainly in the US. Your tasks and attached files are stored in your ScriptRunner Connect region, whichever key the team uses.
 -   What is kept?
     -   A task is kept until you delete it. A task with no activity for 180 days is deleted. We do not write your messages or the agent's replies to our logs.
 -   Training
-    -   We do not train AI models on your data. For how Anthropic handles the data it receives, see Anthropic's commercial terms.
+    -   We do not train AI models on your data. For how Anthropic handles the data it receives, see Anthropic's commercial terms. With your team's own key, the provider handles it under your agreement with them: [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms) or the [OpenAI Services Agreement](https://openai.com/policies/business-terms/).
+-   Your own API key
+    -   We verify a team's API key with its provider before it's saved, store it encrypted, and never display it again: only its last four characters are displayed. Only a Super Admin can add, replace or remove it, and every change is recorded in the team's audit log.
+        
 -   Isolation
     -   Each task runs in its own temporary sandbox. The agent acts as you, using a temporary API key that expires within an hour and can be revoked. It can never do more than you can, and with limited access, it does only what the task's access policy grants or you approve. Its changes are recorded in the team's audit log.
 -   Controls in each task
@@ -135,6 +138,7 @@ Your use of the AI features is covered by these terms:
 -   [Adaptavist's End User License Agreement](https://www.theadaptavistgroup.com/policy/adaptavist-eula)
 -   [Adaptavist's Data Processing Addendum](https://www.theadaptavistgroup.com/policy/dpa) and [privacy policy](https://www.theadaptavistgroup.com/policy/privacy?_gl=1*1hdgrpx*_gcl_au*MjA4NDk3NjM4NC4xNzMyMDk5NDQ3*_ga*NDk1MzY2ODEyLjE3MDczMDIxMDA.*_ga_E36BNDVDTN*MTczMzg1MDQzOS42OS4wLjE3MzM4NTA0MzkuNjAuMC4xNjAxNzIxNTc2)
 -   [Anthropic's commercial terms](https://www.anthropic.com/legal/commercial-terms) and [usage policy](https://www.anthropic.com/legal/aup), for the embedded agent
+-   Your agreement with the provider of your team's [own API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key), Anthropic or OpenAI, for the embedded agent when your team uses its own key
 -   OpenAI's [privacy policy](https://openai.com/policies/privacy-policy) and [Data Processing Addendum](https://openai.com/policies/data-processing-addendum), for the AI assistant
 
 ## Backups

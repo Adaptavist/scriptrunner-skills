@@ -8,7 +8,7 @@
 
 Note: The embedded agent is not fully released yet. If the side navigation shows a button called _AI assistant_ instead of _AI Agent_, you are seeing the previous experience. Wait until the _AI Agent_ button is available, or use your own AI agent in the meantime.
 
-Note: The embedded agent uses Anthropic models. Calls to the model are not bound to your ScriptRunner Connect region: Anthropic routes them through its global data centres, mainly in the US. Your tasks and attached files are stored in your ScriptRunner Connect region. For more, see [Security](https://docs.adaptavist.com/src/latest/security/).
+Note: The embedded agent uses Anthropic models, unless your team has its [own Anthropic or OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key). Then it uses the models of that key's provider. Calls to the model are not bound to your ScriptRunner Connect region: the provider routes them through its own data centres. Anthropic's are mainly in the US. Your tasks and attached files are stored in your ScriptRunner Connect region. For more, see [Security](https://docs.adaptavist.com/src/latest/security/).
 
 The embedded agent is the AI agent built into the ScriptRunner Connect web app. You describe what you need in plain words, and it works out how to do it: it checks whether an integration is possible, builds and changes integrations for you, and finds out why something failed. It asks before it changes anything, and you decide how much access it has.
 
@@ -43,6 +43,10 @@ The agent asking you for permissions its access policy does not automatically gr
 Allowance
 
 How much your team can use the embedded agent each day and week.
+
+[Team API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key)
+
+An Anthropic or OpenAI API key a Super Admin adds for the team. Tasks then run on it, with spend limits the team sets, instead of using ScriptRunner Connect's default key.
 
 Sandbox
 
@@ -141,17 +145,26 @@ Deleting a workspace, an environment, a connector, or a connector share is one o
     
 -   Stop ends the agent's run at any time. Requests that have not had an answer are withdrawn.
     
--   A Super Admin can turn the agent off for the whole team, in Team settings > AI agent, with Allow the AI agent in this team. Nobody in the team can then start or continue a task there. Tasks are saved and resumed when the agent is turned on again. The setting applies only to the embedded agent; it does not stop external agents from working in the team.
-    
+-   A Super Admin can turn the agent off for the whole team: click Team settings in the side navigation, open the AI agent tab, and turn off Allow the AI agent in this team on the Settings tab. Nobody in the team can then start or continue a task there. Tasks are saved and come back when it's turned on again. The setting applies only to the embedded agent; external agents keep working in the team.
 -   Team admins can see what the agent did. Changes the agent makes are recorded in the team's audit log, like your own. Team admins can read the audit log, but not your conversation with the agent.
     
+
+What else the AI agent tab displays depends on your role:
+
+| Tab | Super Admin | Admin | Member |
+| --- | --- | --- | --- |
+| Settings | The switch, and the _Team API key_ section, where they can add the team's own key | The same, read-only | Only the switch, read-only |
+| Limits | On the platform key, a note that your plan sets the agent's limits | The same | No |
+| _History_ | The team's use of the agent over a range of days | The same | No |
+
+Only a Super Admin can change anything on the tab. While the [team has its own key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key), the tabs also hold its models, spend limits and usage.
 
 ## Choose a model
 
 Click the model button below the message box, for example _Sonnet 5.5 · High_, to choose a model and how it reasons.  
   
 
-<table class="table" id="topic-3573--en__generated-table-id-3"><caption></caption><colgroup><col><col><col></colgroup><thead class="thead"><tr class="row"><th class="entry" id="topic-3573--en__generated-table-id-3__entry__1">Model</th><th class="entry" id="topic-3573--en__generated-table-id-3__entry__2">Best for</th><th class="entry" id="topic-3573--en__generated-table-id-3__entry__3">Cost</th></tr></thead><tbody class="tbody"><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1"><span class="ph b">Sonnet 5.5</span> (default)</td><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1">Most work</td><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1"></td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1"><span class="ph b">Haiku 5.5</span></td><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1">Questions and work of low complexity</td><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1">Ultra cheap</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1"><span class="ph b">Opus 5.5</span></td><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1">Work of high complexity</td><td class="entry" headers="topic-3573--en__generated-table-id-3__entry__1 topic-3573--en__generated-table-id-3__entry__2 topic-3573--en__generated-table-id-3__entry__3 " rowspan="1" colspan="1">Twice the cost of Sonnet</td></tr></tbody></table>
+<table class="table" id="topic-3573--en__generated-table-id-4"><caption></caption><colgroup><col><col><col></colgroup><thead class="thead"><tr class="row"><th class="entry" id="topic-3573--en__generated-table-id-4__entry__1">Model</th><th class="entry" id="topic-3573--en__generated-table-id-4__entry__2">Best for</th><th class="entry" id="topic-3573--en__generated-table-id-4__entry__3">Cost</th></tr></thead><tbody class="tbody"><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1"><span class="ph b">Sonnet 5.5</span> (default)</td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1">Most work</td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1"></td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1"><span class="ph b">Haiku 5.5</span></td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1">Questions and work of low complexity</td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1">Ultra cheap</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1"><span class="ph b">Opus 5.5</span></td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1">Work of high complexity</td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 topic-3573--en__generated-table-id-4__entry__3 " rowspan="1" colspan="1">Twice the cost of Sonnet</td></tr></tbody></table>
 
 Sonnet is the best model for most work, which is why it is the default. Haiku can be surprisingly capable for simpler tasks, especially when cost matters. Keep Opus for the hardest work.
 
@@ -159,6 +172,8 @@ Reasoning can be set to _High_ (the default), _Medium_ or _Low_. Higher reasonin
   
 
 The browser remembers your choice for new tasks. When you reopen a task, you're shown which model you last used.
+
+If your team has its [own API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key), the picker lists the models and efforts a Super Admin of your team allowed instead.
 
 Warning: Changing the model or reasoning on a task that is already going makes the next reply re-read the whole conversation, which costs more. Choose before you send the first message where you can.
 
@@ -177,13 +192,39 @@ Each limit is displayed as a percentage used, with when it resets. The daily all
 
 When your team runs out, the panel says _Agent budget used_ and you cannot send messages until the allowance resets. You can carry on with your own external agent in the meantime.
 
+The panel warns you when one of the limits is nearly used up and suggests a cheaper model or less effort when available.
+
+If you're a Super Admin, the warning and the _Agent budget used_ notice also link to AI agent settings, where you can add your team's [own API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key). With its own key, the team isn't held to the plan's allowance. Instead, each person has a daily and weekly allowance, and the team has a monthly spend limit, all set by a Super Admin.
+
+## Team history
+
+The History tab of the team's AI agent settings displays how much the team has used the embedded agent: who ran it, on which model, how often and how many tokens it took. Super Admins and Admins can see it. To access the History tab:
+
+1.  Click Team settings in the side navigation and open the AI agent tab.
+2.  Open the History tab.
+3.  Pick a range: This month, Last month, Last 3 months or Last 6 months, or pick days in From (UTC) and To (UTC).
+
+The table has a row for each person, model and key in the range:
+
+| Column | What it displays |
+| --- | --- |
+| User | The person's name and email address. Someone who has since deleted their account is displayed as _Deleted user_. |
+| Main model | The model the person picked. Subagents' use counts under it, whichever model they ran on. |
+| Key | _Platform_ for ScriptRunner Connect's own key, _Team_ for your team's own key. |
+| Runs | How many times the agent ran. Every message you send to it is a run. |
+| Tokens | How many tokens those runs used in all. |
+
+Click Download CSV to download the table as a spreadsheet. The history covers whole days in UTC, over the last 6 months.
+
+On the platform key there's no spend column: the plan's allowance covers it. While your team has its [own key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key#bring-your-own-api-key--en__bring-your-own-api-key-follow-team-spending), its rows also display spend.
+
 ## Diagrams and charts
 
 The agent can draw diagrams and charts in its replies, and you can ask for one explicitly, for example, "draw a sequence diagram of the sync between Jira and Slack" or "chart the failed invocations per day this week". It uses:
 
-<table class="table" id="topic-3573--en__generated-table-id-4"><caption></caption><colgroup><col><col></colgroup><thead class="thead"><tr class="row"><th class="entry" id="topic-3573--en__generated-table-id-4__entry__1">Tool</th><th class="entry" id="topic-3573--en__generated-table-id-4__entry__2">Usage</th></tr></thead><tbody class="tbody"><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://mermaid.js.org/" target="_blank">Mermaid</a></td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1">Flowcharts, sequence diagrams, state and entity relationship diagrams, timelines</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://vega.github.io/vega-lite/" target="_blank">Vega-Lite</a></td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1">Bar, line, area and scatter charts, and heatmaps</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://developer.mozilla.org/en-US/docs/Web/SVG" target="_blank">SVG</a></td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1">Simple custom images</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://matplotlib.org/" target="_blank">Matplotlib</a></td><td class="entry" headers="topic-3573--en__generated-table-id-4__entry__1 topic-3573--en__generated-table-id-4__entry__2 " rowspan="1" colspan="1">Charts from data, delivered as image files</td></tr></tbody></table>
+<table class="table" id="topic-3573--en__generated-table-id-6"><caption></caption><colgroup><col><col></colgroup><thead class="thead"><tr class="row"><th class="entry" id="topic-3573--en__generated-table-id-6__entry__1">Tool</th><th class="entry" id="topic-3573--en__generated-table-id-6__entry__2">Usage</th></tr></thead><tbody class="tbody"><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://mermaid.js.org/" target="_blank">Mermaid</a></td><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1">Flowcharts, sequence diagrams, state and entity relationship diagrams, timelines</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://vega.github.io/vega-lite/" target="_blank">Vega-Lite</a></td><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1">Bar, line, area and scatter charts, and heatmaps</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://developer.mozilla.org/en-US/docs/Web/SVG" target="_blank">SVG</a></td><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1">Simple custom images</td></tr><tr class="row"><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1"><a class="xref j-external-link" href="https://matplotlib.org/" target="_blank">Matplotlib</a></td><td class="entry" headers="topic-3573--en__generated-table-id-6__entry__1 topic-3573--en__generated-table-id-6__entry__2 " rowspan="1" colspan="1">Charts from data, delivered as image files</td></tr></tbody></table>
 
-Note: The diagram in the agent's summary is drawn by the agent, to show what it added, changed or removed. The visual flow it links to is different: it's worked out from the saved code, without AI, and shows everything the workspace's scripts do, except in a few cases listed under the [visual flow's limitations](https://docs.adaptavist.com/src/latest/workspaces/visual-flow#visual-flow--en__visual-flow-limitations).
+Note: The diagram in the agent's summary is drawn by the agent, to show what it added, changed or removed. The visual flow it links to is different: it's worked out from the saved code, without AI, and shows everything the workspace's scripts do, except in a few cases listed under the [visual flow's limitations](https://docs.adaptavist.com/src/latest/workspaces/visual-flow#visual-flow--en__visual-flow-limits).
 
 Each diagram or chart in a reply has Download SVG, Download PNG, Copy source, and Expand options, which open the item in a larger view with zoom controls.
 
@@ -260,6 +301,10 @@ In the feedback dialog, you can turn on Share chat. The ScriptRunner Connect tea
     -   Open the [Visual flow](https://docs.adaptavist.com/src/latest/workspaces/visual-flow) link in its summary to see what the workspace now does, and read the warnings.
         
 
+## Bring your own API key
+
+By default, the embedded agent runs on ScriptRunner Connect's own key, within your plan's allowance. A Super Admin can give the team its [own Anthropic or OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key) instead. Every task in the team then runs on it, the provider bills the key's owner, and your team decides which models people can pick and how much each of them can spend.
+
 ## Availability
 
 The embedded agent may not be available in every deployment. In private cloud (isolated) hosting, it is not available by default and can be enabled on request using your own Anthropic API key.
@@ -274,4 +319,4 @@ The embedded agent may not be available in every deployment. In private cloud (i
 | Files attached to a message | 10 files and 30 MB in total. Images up to 5 MB each, other files up to 10 MB each. |
 | Files the agent sends back | 20 files and 25 MB for each message you send, 5 MB each |
 | Unused tasks | Deleted after 180 days without activity |
-| Usage allowance | Resets daily at midnight UTC, and weekly on Monday at midnight UTC |
+| Usage allowance | By default, the embedded agent runs on ScriptRunner Connect's own key, within your plan's allowance. A Super Admin can give the team its own Anthropic or OpenAI API key instead. Every task in the team then runs on it, the provider bills the key's owner, and your team decides which models people can pick and how much each of them can spend.Resets daily at midnight UTC, and weekly on Monday at midnight UTC |

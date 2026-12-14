@@ -1,6 +1,6 @@
 # ScriptRunner Connect Documentation Index
 
-Total pages: 74
+Total pages: 75
 
 | Title | Path | Source |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Total pages: 74
 | AI Assistant | references/docs/connect/get-help/ai-assistant.md | https://docs.adaptavist.com/src/latest/get-help#ai-assistant--en |
 | API Connections | references/docs/connect/workspaces/api-connections.md | https://docs.adaptavist.com/src/latest/workspaces#api-connections--en |
 | Audit Logs | references/docs/connect/observability/audit-logs.md | https://docs.adaptavist.com/src/latest/observability/audit-logs |
+| Bring your own API key | references/docs/connect/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key.md | https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent#bring-your-own-api-key--en |
 | CLI (Command Line Interface) | references/docs/connect/external-coding/cli-command-line-interface.md | https://docs.adaptavist.com/src/latest/external-coding/cli-command-line-interface |
 | Code Snippets | references/docs/connect/scripting/code-snippets.md | https://docs.adaptavist.com/src/latest/scripting#code-snippets--en |
 | Collaborate with Teams | references/docs/connect/uncategorized/c/collaborate-with-teams.md | https://docs.adaptavist.com/src/latest/collaborate-with-teams |

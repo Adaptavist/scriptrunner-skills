@@ -116,6 +116,7 @@ _Admins_ can do the following (in addition to the Member role):
 -   Edit roles of admins and members (but not super admins)
 -   Change workspace-sharing settings
 -   Move workspaces from one team to another (if at least an admin on both teams)
+-   View the team's AI agent settings, read-only, and the team's use of the embedded agent on the [History](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent#topic-3573--en__team-history-tab) tab
 
 _Super Admins_ can do the following (in addition to the Admin role):
 
@@ -124,3 +125,9 @@ _Super Admins_ can do the following (in addition to the Admin role):
 -   Change team billing details
 -   Change billing options
 -   Delete a team
+-   Turn the embedded agent [on or off](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent#topic-3573--en__embedded-agent-more-control) for the team (external agents keep working)
+-   Add, replace or remove the [team's own Anthropic or OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key)
+-   Choose which models and effort the team can use with its own key
+-   Set the team's monthly spend limit and each member's daily and weekly allowance, and reset usage
+
+Super Admins do all of these in Team settings > AI agent. While the team has its own key, Admins can see its usage there too, as percentages and shares rather than amounts.

@@ -3970,6 +3970,19 @@
     "title": "Work with the Embedded Agent"
   },
   {
+    "docId": "doc-src-507a0ebc-082b-4034-a7d3-f0d2fba9ecf2-3b32b4d234ab1207",
+    "hierarchy": [
+      "Work with AI Agents",
+      "Work with the Embedded Agent"
+    ],
+    "pageId": "507a0ebc-082b-4034-a7d3-f0d2fba9ecf2-3b32b4d234ab1207",
+    "platform": "connect",
+    "relativePath": "references/docs/connect/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key.md",
+    "sourceUrl": "https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent#bring-your-own-api-key--en",
+    "spaceKey": "SRC",
+    "title": "Bring your own API key"
+  },
+  {
     "docId": "doc-src-1e1402ee-f038-4708-b812-9acfa576b6d6-9102b86ad00d65b5",
     "hierarchy": [
       "Work with AI Agents"

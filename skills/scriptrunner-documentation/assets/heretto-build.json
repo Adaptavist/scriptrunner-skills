@@ -2,12 +2,12 @@
   "provider": "heretto",
   "deploymentId": "9KnNX1jaOBJRAL82hT8x",
   "deploymentType": "MANUAL",
-  "snapshotId": "8BFhi1xsd6hdojPwxxXB",
+  "snapshotId": "CzbobE26uzOtLhSzhqeB",
   "locale": "en",
   "audience": null,
   "version": "latest",
   "partial": false,
-  "pageCount": 936,
+  "pageCount": 937,
   "emptyTopics": [],
   "skippedTopics": []
 }

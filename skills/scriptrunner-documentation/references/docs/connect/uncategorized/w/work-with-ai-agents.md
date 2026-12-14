@@ -84,9 +84,11 @@ There is nothing to install; it guides you through the work with questions, a pl
 Choose your own AI agent when:
 
 -   The work needs your computer: a browser, your files, a Git repository, tests that run in CI, or other tools you use.
--   Your team's daily or weekly allowance for the embedded agent has run out.
+-   The embedded agent's allowance has run out. Or the allowance for you or the entire team has been reached on [your own API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key).
 -   A Super Admin has turned the embedded agent off for your team.
--   Your company does not allow the use of Anthropic models, which the embedded agent uses. Your own agent can use a model your company has approved.
+-   Your company does not allow the use of Anthropic models, which the embedded agent uses by default, and your team does not have [its own OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key). Your own agent can use a model your company has approved.
+
+A Super Admin can also give the embedded agent [your team's own Anthropic or OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key). The team then isn't held to the plan's allowance: it sets its own spend limits, and the provider bills the key's owner.
 
 The work itself lives in ScriptRunner Connect, not in the agent. You can start with one agent and carry on with the other.
 
@@ -130,7 +132,7 @@ The work itself lives in ScriptRunner Connect, not in the agent. You can start w
 |  | Embedded agent | Your own AI agent |
 | --- | --- | --- |
 | Setup | None. | Node.js, the CLI and the sr-connect skill, and a login. |
-| Models and cost | Anthropic models you pick for each task. Uses your team's daily and weekly allowance. | Any model your agent supports on your own AI subscription. |
+| Models and cost | By default, Anthropic models you pick for each task, within your team's daily and weekly allowance. With [your team's own Anthropic or OpenAI API key](https://docs.adaptavist.com/src/latest/work-with-ai-agents/work-with-the-embedded-agent/bring-your-own-api-key): that provider's models a Super Admin allowed, billed to the key's owner, within the limits your team sets. | Any model your agent supports on your own AI subscription. |
 | Time limits | Up to an hour for each message you send. | None from ScriptRunner Connect. |
 | Updates | Always uses the CLI and skill version the web app provides. | You keep the CLI and skill up to date. Both tell your agent when an update is available. |
 

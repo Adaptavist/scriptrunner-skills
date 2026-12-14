@@ -51,6 +51,19 @@ Still having problems migrating to Cloud? Raise a ticket through our [support po
 
 ### My filter has not migrated to the ScriptRunner Enhanced Search for Jira Cloud app
 
+Warning:
+
+There is a bug that affects filter syncing. Before you try to sync your filters, you must log in to Jira Cloud to verify your email address.
+
+Previously, Connect's user impersonation allowed unverified users to migrate filters over. Forge user impersonation, including Forge remote app user tokens, doesn't currently support acting as unverified users. The token is still created, but Jira treats the impersonated user as having no access. Search endpoints such as `/rest/api/2/filter/search` then return an empty result instead of an error.
+
+As a workaround until the bug is fixed, follow these steps:
+
+1.  Ask the filter owner to log in once to verify their email address when prompted.
+    
+
+You can track the Atlassian bug here: [https://jira.atlassian.com/browse/ECO-1507](https://jira.atlassian.com/browse/ECO-1507).
+
 Filters will not migrate from Server to the ScriptRunner Enhanced Search for Jira Cloud app for the following reasons:
 
 -   The filter does not contain any ScriptRunner Enhanced Search for Jira Cloud [JQL functions](https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search/scriptrunner-enhanced-search-jql-functions) or [keywords](https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search/scriptrunner-enhanced-search-jql-keywords).

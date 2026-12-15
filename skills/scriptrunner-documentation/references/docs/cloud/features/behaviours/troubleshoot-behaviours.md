@@ -115,6 +115,26 @@ const field = getFieldById(fieldId);
 field.setRequired(true);
 ```
 
+## JSM Behaviors with portal view fail to save
+
+You might not be able to create or save a Jira Service Management (JSM) behavior that includes the portal view, even if you have the right permissions. When this happens, the behavior's logs show an error like this:
+
+```
+Failed to update Behaviour in Jira: Failed to create UI modification in Jira (status 404): {"errors":{},"errorMessages":["Portal with ID '<portal ID>' was not found."]}
+```
+
+This is caused by a permissions problem in Atlassian's platform, linked to ScriptRunner's move from Connect to Forge. On some sites, the ScriptRunner app is missing the permission it needs to make changes to JSM portals. Without it, Jira reports the portal as not found, even though the portal exists.
+
+### Resolution:
+
+Atlassian has released a fix. To apply it to your site, update ScriptRunner to the latest version:
+
+1.  In Jira, go to Settings > Apps > Manage apps.
+2.  Find ScriptRunner for Jira Cloud, and accept any pending updates.
+3.  Try saving the Behaviour again.
+
+If you still can't save the behavior after updating, contact [Adaptavist Support](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/27) and include your site URL. We'll work with Atlassian to apply the fix for you.
+
 ## Related content
 
 -   Take our [ScriptRunner Tour](https://www.scriptrunnerhq.com/atlassian-apps/jira/scriptrunner-for-jira/cloud/get-started?__hstc=61790195.f51af098489d804a43e94be57b4d239c.1722866988392.1743171866570.1743492508364.505&__hssc=61790195.24.1743492508364&__hsfp=3420112851).

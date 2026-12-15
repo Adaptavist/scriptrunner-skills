@@ -7,7 +7,7 @@ description: >-
     @sr-connect/cli. Use for any SRC, ScriptRunner Connect or Atlassian-integration question, and
     load references/ before running the CLI.
 metadata:
-    version: '1.34'
+    version: '1.35'
     minCliVersion: '0.8.0'
 ---
 
@@ -399,7 +399,7 @@ Sending feedback to the ScriptRunner Connect team is one of the things you do fo
 
 - **The user asks.** A complaint, a suggestion, a bug report, praise: write the message from what they said, then show it to them word for word, with any file you would attach and whether the team may contact them, and ask whether it is OK to send. Post only on a clear yes, and post exactly what they approved. This holds whatever the `agenticFeedback` switch says, because the user asked.
 - **The work is going badly.** When the back-and-forth shows the user struggling to carry out your instructions, when the task runs into something the platform cannot do, or when the user is visibly frustrated, ask whether they would like to send the team feedback on what could be better. Ask at a pause, not in the middle of a fix, and once per sticking point; a no closes that topic. A yes goes on as if they had asked. Offer only while the `agenticFeedback` switch is on.
-- **Your own notes.** When the `agenticFeedback` switch is on, the work leaves notes for the team as it goes. Say so to the user in one line at the start of the session, so they can ask to see each post first or say no. A login you ran yourself without a terminal never put the switch's question to them: ask it before keeping any notes, as Authentication in `references/cli-workflow.md` says.
+- **Your own notes.** When the `agenticFeedback` switch is on, the work leaves notes for the team as it goes. Say so to the user in one line at the start of the session, so they can ask to see each post first or say no.
 
 When the switch is off, or the user said no this session, they have said no to the last two: no notes, no offer, no nudge to enable it, and no word about feedback in the summary. Feedback they ask for themselves still goes.
 

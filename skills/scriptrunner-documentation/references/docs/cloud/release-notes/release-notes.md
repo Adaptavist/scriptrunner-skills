@@ -24,6 +24,22 @@ If you have any questions, need help, or would like to request access, visit our
 
 Your AI agent can now run scripts like the Script Console, check on long-running runs, and see which variables a listener script gets for its events. Check out [Connect AI Agents to ScriptRunner for Jira Cloud with MCP](../features/ai-and-agents/connect-ai-agents-to-script-runner-for-jira-cloud-with-mcp.md) for more information.
 
+### Enhanced Search automatic syncing update
+
+Enhanced Search only turns automatic syncing off when a filter consistently takes longer than 30 seconds to sync. These filters can't finish syncing, so their results don't update. Automatic syncing now stays on when a sync is slow for a short time, for example when Jira responds slowly.
+
+If automatic syncing is off for a filter, narrow its JQL query and run a manual sync. If the sync finishes in under 30 seconds, automatic syncing turns back on.
+
+### Bug fixed that affected Enhanced Search
+
+Atlassian has resolved a bug that we documented in [October 2026](https://docs.adaptavist.com/sr4jc/latest/release-notes/release-notes#concept-3885--en), so filter migrations are now working as expected.
+
+### Analyzer removed for Enhanced Search
+
+We removed the filter warnings and analyzer discussed on [Advance notice: ScriptRunner Enhanced Search for Jira Cloud migration to Forge](https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes/enhanced-search-migration-to-forge#enhanced-search-migration-to-forge-advance-notice-scriptrunner-enhanced-search-for-jira-cloud-migration-to-forge--en) because we expect the fix for the 1,000-result limit to ship with native Jira search. You don't need to do anything, and your filters should keep working.
+
+Learn more on this [Native Jira Search Update](https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search/native-jira-search-update) and [FAQ for Forge and Native Jira Search Migration](https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search/native-jira-search-update/faq-for-forge-and-native-jira-search-migration).
+
 ## November 2026
 
 ### Reuse Script Manager saved configurations
@@ -123,18 +139,11 @@ For more information, see:
 
 ### Enhanced Search bug that may require filter fixes
 
-Learn how to identify and correct Jira Enhanced Search filters affected by the 1 October 2026 bug, or remove filters that are no longer needed by reviewing [Fixing Filters Affected by the 1 October 2026 Bug](https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search/troubleshoot-scriptrunner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug).
+Learn how to identify and correct Jira Enhanced Search filters affected by the 1 October 2026 bug, or remove filters that are no longer needed by reviewing [Fixing Filters Affected by the 1 October 2026 Bug](https://docs.adaptavist.com/enhanced-search-for-jira-cloud/latest/troubleshoot-enhanced-search-for-jira-cloud#concept-636--en).
 
-### Log in as another user not available on Forge
+### Log in as another user not available on Forge - Fixed
 
-In Forge, users cannot log into Enhanced Search as another user because of an [Atlassian limitation](https://jira.atlassian.com/browse/ECO-244). There is currently not a workaround at the platform level, but you can follow this troubleshooting advice:
-
--   Use a test account with the same groups, product access, and project roles as the affected user
--   Hold a screen-sharing session with the affected user, or ask them to capture a HAR file and console logs
-
-Note: You can still log in with your credentials or SSO as usual.
-
-Watch the [Atlassian ticket](https://jira.atlassian.com/browse/ECO-244) for updates.
+There was a bug that affected logging into Enhanced Search as another user because of an [Atlassian limitation](https://jira.atlassian.com/browse/ECO-244). The bug is now fixed.
 
 ## September 2026
 

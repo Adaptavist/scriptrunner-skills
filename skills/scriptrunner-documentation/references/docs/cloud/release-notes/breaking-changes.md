@@ -104,12 +104,12 @@ You can find your cloud ID using one of the methods in [this guide](https://supp
 
 Date of change: July 14th 2026
 
-## Advance notice: ScriptRunner Enhanced Search for Jira Cloud migration to Forge
+## Advance notice: ScriptRunner Enhanced Search for Jira Cloud migration to Native Jira Search
 
-ScriptRunner Enhanced Search for Jira Cloud is moving to Atlassian's native Forge platform this year. As part of this transition:
+ScriptRunner Enhanced Search for Jira Cloud is moving to native Jira search. As part of this transition:
 
 -   Searches will be integrated into the native Jira search bar.
--   Forge custom JQL functions will be used.
+-   Custom JQL functions will be used.
 
 Check out our [Enhanced Search Migration to Forge](https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes/enhanced-search-migration-to-forge) section for more information.
 

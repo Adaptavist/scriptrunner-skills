@@ -8,7 +8,7 @@
 
 ## The problem
 
-A regression in the Jira REST API has broken the established contract for Custom JQL functions. Before the migration to Forge, when a function returned an error, the board filters were empty and not showing the error. Now with our migration, you may experience issues accessing Jira boards and dashboards if you have improperly configured or unoptimized filters.
+A regression in the Jira REST API has broken the established contract for Custom JQL functions. Before the migration to native Jira search, when a function returned an error, the board filters were empty and not showing the error. Now with our migration, you may experience issues accessing Jira boards and dashboards if you have improperly configured or unoptimized filters.
 
 We have updated the app so that it reverts back to the 'empty results' state, but Atlassian has cached the error for 7 days which is why the issue is not fixed yet.
 

@@ -109,7 +109,11 @@ When issues are updated (added or edited in some way) in Jira, the data stored i
 
 ### Filter synchronisation
 
-The results of a filter need to be accurate, so ensuring that the Jira filter (results of ES search) has the latest information from the original Enhanced Search filter is necessary. The filter sync occurs at the interval you’ve set (1 to 60 minutes) and fetches all users who own ES filters, sending a message to our filter sync system to automatically synchronize their filters.
+The results of a filter need to be accurate, so it is necessary to ensure that the Jira filter (results of ES search) has the latest information from the original Enhanced Search filter. The filter sync occurs once every 5 minutes, fetching all users who own ES filters and sending a message to our filter sync system to automatically synchronize their filters.
+
+Enhanced Search turns automatic syncing off when a filter consistently takes longer than 30 seconds to sync. Enhanced Search turns automatic syncing off when a filter consistently takes longer than 30 seconds to sync. Repeatedly attempting to sync a filter that times out consumes time in the sync queue that could be used for other filters, so disabling it allows more filters to sync successfully during each interval. It also makes it immediately clear when a filter's results are no longer being updated, rather than failing silently. To fix a filter that consistently takes longer than 30 seconds to sync:
+
+-   Narrow the filter's JQL query (for example by limiting it to fewer projects, a shorter date range, or fewer complex functions) so it syncs within 30 seconds. Once the filter is fast enough, run a manual sync. If it completes in under 30 seconds, automatic syncing turns back on.
 
 ### Permissions
 

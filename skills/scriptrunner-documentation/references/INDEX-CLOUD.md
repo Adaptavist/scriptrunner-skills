@@ -1,6 +1,6 @@
 # Cloud Documentation Index
 
-Total pages: 144
+Total pages: 147
 
 | Title | Path | Source |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Total pages: 144
 | Agile and Sprint Management | references/docs/cloud/features/script-runner-enhanced-search/script-runner-enhanced-search-jql-functions/agile-and-sprint-management.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#scriptrunner-enhanced-search-jql-functions--en#agile-and-sprint-management--en |
 | AI and Agents | references/docs/cloud/features/ai-and-agents.md | https://docs.adaptavist.com/sr4jc/latest/features/ai-and-agents |
 | Atlassian Epic and Parent Fields Jira REST API Deprecation | references/docs/cloud/release-notes/breaking-changes/atlassian-epic-and-parent-fields-jira-rest-api-deprecation.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#atlassian-epic-and-parent-fields-jira-rest-api-deprecation--en |
+| Atlassian Jira Work Item List Endpoints Deprecation | references/docs/cloud/release-notes/breaking-changes/atlassian-jira-work-item-list-endpoints-deprecation.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#atlassian-3nchxxrb--en |
 | Atlassian REST API Search Endpoints Deprecation | references/docs/cloud/release-notes/breaking-changes/atlassian-rest-api-search-endpoints-deprecation.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#atlassian-rest-api-search-endpoints-deprecation--en |
 | Atlassian's Transition to Forge Events and Missing Event Properties | references/docs/cloud/release-notes/breaking-changes/atlassians-transition-to-forge-events-and-missing-event-properties.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#atlassians-transition-to-forge-events-and-missing-event-properties--en |
 | Automatic Imports and Extension Methods | references/docs/cloud/hapi/automatic-imports-and-extension-methods.md | https://docs.adaptavist.com/sr4jc/latest/hapi#automatic-imports-and-extension-methods--en |
@@ -49,7 +50,7 @@ Total pages: 144
 | Date Functions | references/docs/cloud/features/script-runner-enhanced-search/script-runner-enhanced-search-jql-functions/date-and-time-management/date-functions.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#scriptrunner-enhanced-search-jql-functions--en#date-and-time-management-datecompare--en#date-functions--en |
 | Deprecation Notices Overview | references/docs/cloud/release-notes/deprecation-notices-overview.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/deprecation-notices-overview |
 | Deprecation reports | references/docs/cloud/release-notes/deprecation-notices-overview/deprecation-reports.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/deprecation-notices-overview/deprecation-reports |
-| Detect Broken Filters Using an Analyzer | references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/detect-broken-filters-using-an-analyzer.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#detect-broken-filters-using-an-analyzer--en |
+| Detect Broken Filters Using an Analyzer | references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/detect-broken-filters-using-an-analyzer.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/detect-broken-filters-using-an-analyzer |
 | Empty or Missing Results | references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/empty-or-missing-results.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#empty-or-missing-results--en |
 | Enhanced Search Migration to Forge | references/docs/cloud/release-notes/breaking-changes/enhanced-search-migration-to-forge.md | https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#enhanced-search-migration-to-forge--en |
 | Enhanced Search: JQL Functions & Subqueries | references/docs/cloud/training/video-playlist-script-runner-for-jira-cloud-demo/enhanced-search-jql-functions-and-subqueries.md | https://docs.adaptavist.com/sr4jc/latest/training/video-playlist-scriptrunner-for-jira-cloud-demo/enhanced-search-jql-functions--subqueries |
@@ -67,10 +68,11 @@ Total pages: 144
 | Example Workflow Rules | references/docs/cloud/features/workflow-rules/example-workflow-rules.md | https://docs.adaptavist.com/sr4jc/latest/features/workflow-rules#example-workflow-rules--en |
 | Execution History | references/docs/cloud/manage-app/execution-history.md | https://docs.adaptavist.com/sr4jc/latest/manage-app/execution-history |
 | Extend Jira Automation with ScriptRunner | references/docs/cloud/get-started/scripting-in-script-runner-for-jira-cloud/extend-jira-automation-with-script-runner.md | https://docs.adaptavist.com/sr4jc/latest/get-started/scripting-in-scriptrunner-for-jira-cloud#extend-jira-automation-with-scriptrunner--en |
+| FAQ for Forge and Native Jira Search Migration | references/docs/cloud/features/script-runner-enhanced-search/native-jira-search-update/faq-for-forge-and-native-jira-search-migration.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#native-jira-search-update--en#scriptrunner_enhanced_search_native_jira_search_update--en |
 | Feature Parity and Script Alternatives | references/docs/cloud/script-runner-migration-to-cloud/feature-parity-and-script-alternatives.md | https://docs.adaptavist.com/sr4jc/latest/scriptrunner-migration-to-cloud/feature-parity-and-script-alternatives |
 | Features | references/docs/cloud/uncategorized/f/features.md | https://docs.adaptavist.com/sr4jc/latest/features |
 | Fields | references/docs/cloud/features/workflow-rules/perform-actions/fields.md | https://docs.adaptavist.com/sr4jc/latest/features/workflow-rules#perform-actions--en#fields--en |
-| Fixing Filters Affected by the 1 October 2026 Bug | references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#fixing-filters-affected-by-the-1-october-2026-bug--en |
+| Fixing Filters Affected by the 1 October 2026 Bug | references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/fixing-filters-affected-by-the-1-october-2026-bug |
 | GDPR Migration | references/docs/cloud/script-runner-migration-to-cloud/gdpr-migration.md | https://docs.adaptavist.com/sr4jc/latest/scriptrunner-migration-to-cloud/gdpr-migration |
 | Get Help | references/docs/cloud/uncategorized/g/get-help.md | https://docs.adaptavist.com/sr4jc/latest/get-help |
 | Get Involved | references/docs/cloud/uncategorized/g/get-involved.md | https://docs.adaptavist.com/sr4jc/latest/get-involved |
@@ -90,6 +92,7 @@ Total pages: 144
 | Manage App | references/docs/cloud/uncategorized/m/manage-app.md | https://docs.adaptavist.com/sr4jc/latest/manage-app |
 | Match Functions | references/docs/cloud/features/script-runner-enhanced-search/script-runner-enhanced-search-jql-functions/match-functions.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#scriptrunner-enhanced-search-jql-functions--en#match-functions--en |
 | Migration Checklist | references/docs/cloud/script-runner-migration-to-cloud/migration-checklist.md | https://docs.adaptavist.com/sr4jc/latest/scriptrunner-migration-to-cloud/migration-checklist |
+| Native Jira Search Update | references/docs/cloud/features/script-runner-enhanced-search/native-jira-search-update.md | https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#native-jira-search-update--en |
 | Navigation | references/docs/cloud/get-started/navigation.md | https://docs.adaptavist.com/sr4jc/latest/get-started/navigation |
 | Perform Actions | references/docs/cloud/features/workflow-rules/perform-actions.md | https://docs.adaptavist.com/sr4jc/latest/features/workflow-rules#perform-actions--en |
 | Permissions | references/docs/cloud/get-started/permissions.md | https://docs.adaptavist.com/sr4jc/latest/get-started/permissions |

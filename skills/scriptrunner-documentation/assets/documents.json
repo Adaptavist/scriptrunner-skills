@@ -545,6 +545,33 @@
     "title": "JQL Sync Status and Add-on User Permissions"
   },
   {
+    "docId": "doc-sr4jc-30ec7f9a-8ecc-4bd9-bd2b-e126bf4b647f-c704bd27fe863151",
+    "hierarchy": [
+      "Features",
+      "ScriptRunner Enhanced Search"
+    ],
+    "pageId": "30ec7f9a-8ecc-4bd9-bd2b-e126bf4b647f-c704bd27fe863151",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/native-jira-search-update.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#native-jira-search-update--en",
+    "spaceKey": "SR4JC",
+    "title": "Native Jira Search Update"
+  },
+  {
+    "docId": "doc-sr4jc-a3705f6e-32da-4c30-83a5-06b0a796626e-c1e6277fea22c7d3",
+    "hierarchy": [
+      "Features",
+      "ScriptRunner Enhanced Search",
+      "Native Jira Search Update"
+    ],
+    "pageId": "a3705f6e-32da-4c30-83a5-06b0a796626e-c1e6277fea22c7d3",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/native-jira-search-update/faq-for-forge-and-native-jira-search-migration.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#native-jira-search-update--en#scriptrunner_enhanced_search_native_jira_search_update--en",
+    "spaceKey": "SR4JC",
+    "title": "FAQ for Forge and Native Jira Search Migration"
+  },
+  {
     "docId": "doc-sr4jc-960663f6-f872-4b20-8c7a-393d15988601-614e167a4a655399",
     "hierarchy": [
       "Features",
@@ -735,20 +762,6 @@
     "title": "Troubleshoot ScriptRunner Enhanced Search"
   },
   {
-    "docId": "doc-sr4jc-e0cb4917-2166-4e4f-9291-e29858baefd0-6a181cb673011ecc",
-    "hierarchy": [
-      "Features",
-      "ScriptRunner Enhanced Search",
-      "Troubleshoot ScriptRunner Enhanced Search"
-    ],
-    "pageId": "e0cb4917-2166-4e4f-9291-e29858baefd0-6a181cb673011ecc",
-    "platform": "cloud",
-    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/detect-broken-filters-using-an-analyzer.md",
-    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#detect-broken-filters-using-an-analyzer--en",
-    "spaceKey": "SR4JC",
-    "title": "Detect Broken Filters Using an Analyzer"
-  },
-  {
     "docId": "doc-sr4jc-e18bb458-eea0-4376-a47d-9253f0765945-da83f87e232df05f",
     "hierarchy": [
       "Features",
@@ -775,20 +788,6 @@
     "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#errors--en",
     "spaceKey": "SR4JC",
     "title": "Errors"
-  },
-  {
-    "docId": "doc-sr4jc-0d8bdbea-d135-4948-b3a0-0526159bc439-1aa33e0706fe6108",
-    "hierarchy": [
-      "Features",
-      "ScriptRunner Enhanced Search",
-      "Troubleshoot ScriptRunner Enhanced Search"
-    ],
-    "pageId": "0d8bdbea-d135-4948-b3a0-0526159bc439-1aa33e0706fe6108",
-    "platform": "cloud",
-    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug.md",
-    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#fixing-filters-affected-by-the-1-october-2026-bug--en",
-    "spaceKey": "SR4JC",
-    "title": "Fixing Filters Affected by the 1 October 2026 Bug"
   },
   {
     "docId": "doc-sr4jc-574c9675-3a4a-489a-93ab-86b50c9aed7d-967b1587fe86ae0e",
@@ -873,6 +872,34 @@
     "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#use-currentuser-jql-function--en",
     "spaceKey": "SR4JC",
     "title": "Use currentUser JQL Function"
+  },
+  {
+    "docId": "doc-sr4jc-e0cb4917-2166-4e4f-9291-e29858baefd0-0f131340cb9cc341",
+    "hierarchy": [
+      "Features",
+      "ScriptRunner Enhanced Search",
+      "Troubleshoot ScriptRunner Enhanced Search"
+    ],
+    "pageId": "e0cb4917-2166-4e4f-9291-e29858baefd0-0f131340cb9cc341",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/detect-broken-filters-using-an-analyzer.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/detect-broken-filters-using-an-analyzer",
+    "spaceKey": "SR4JC",
+    "title": "Detect Broken Filters Using an Analyzer"
+  },
+  {
+    "docId": "doc-sr4jc-0d8bdbea-d135-4948-b3a0-0526159bc439-20475acc900495e0",
+    "hierarchy": [
+      "Features",
+      "ScriptRunner Enhanced Search",
+      "Troubleshoot ScriptRunner Enhanced Search"
+    ],
+    "pageId": "0d8bdbea-d135-4948-b3a0-0526159bc439-20475acc900495e0",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/fixing-filters-affected-by-the-1-october-2026-bug",
+    "spaceKey": "SR4JC",
+    "title": "Fixing Filters Affected by the 1 October 2026 Bug"
   },
   {
     "docId": "doc-sr4jc-fb41820b-6513-4325-baaf-33655fc8ec86-7e9ab2c5e4bdcbad",
@@ -1391,6 +1418,19 @@
     "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes",
     "spaceKey": "SR4JC",
     "title": "Breaking Changes"
+  },
+  {
+    "docId": "doc-sr4jc-bb200333-4112-4da3-8fce-208d8c293a15-57fb8acec2859199",
+    "hierarchy": [
+      "Release Notes",
+      "Breaking Changes"
+    ],
+    "pageId": "bb200333-4112-4da3-8fce-208d8c293a15-57fb8acec2859199",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/release-notes/breaking-changes/atlassian-jira-work-item-list-endpoints-deprecation.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#atlassian-3nchxxrb--en",
+    "spaceKey": "SR4JC",
+    "title": "Atlassian Jira Work Item List Endpoints Deprecation"
   },
   {
     "docId": "doc-sr4jc-649d35c5-eb21-4045-b84e-4c6359544b0a-5118dd42f5ee90c1",

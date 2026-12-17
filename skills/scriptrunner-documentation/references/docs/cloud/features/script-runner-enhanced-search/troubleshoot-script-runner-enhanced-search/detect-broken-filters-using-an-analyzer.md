@@ -3,8 +3,8 @@
 - Platform: cloud
 - Space: SR4JC
 - Hierarchy: Features > ScriptRunner Enhanced Search > Troubleshoot ScriptRunner Enhanced Search
-- Doc ID: doc-sr4jc-e0cb4917-2166-4e4f-9291-e29858baefd0-6a181cb673011ecc
-- Source: https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#detect-broken-filters-using-an-analyzer--en
+- Doc ID: doc-sr4jc-e0cb4917-2166-4e4f-9291-e29858baefd0-0f131340cb9cc341
+- Source: https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/detect-broken-filters-using-an-analyzer
 
 If a filter requires attention, an error symbol indicator appears alongside it.
 

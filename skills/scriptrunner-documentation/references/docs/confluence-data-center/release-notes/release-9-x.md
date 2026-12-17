@@ -8,6 +8,18 @@
 
 Feature release information about our 9.x versions.
 
+## 9.49.0
+
+16 Dec 2026
+
+### Security update
+
+We've made targeted security improvements in this release as part of our ongoing hardening work. For more details on how we handle security and vulnerability management, see our [Vulnerabilities and Security documentation](https://docs.adaptavist.com/sr4c/latest/get-started/vulnerabilities-and-security).
+
+### Third-party dependencies updated to remove CVEs
+
+We've updated third party dependencies within ScriptRunner, including `jackson-databind`, to address known CVEs (Common Vulnerabilities and Exposures). These changes are part of our ongoing hardening work.
+
 ## 9.48.0
 
 3 Dec 2026

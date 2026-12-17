@@ -8,6 +8,22 @@
 
 Feature release information about our 10.x versions.
 
+## 10.23.0
+
+16 Dec 2026
+
+### Security update
+
+We've made targeted security improvements in this release as part of our ongoing hardening work. For more details on how we handle security and vulnerability management, see our [Vulnerabilities and Security documentation](https://docs.adaptavist.com/sr4c/latest/get-started/vulnerabilities-and-security).
+
+### Third-party dependencies updated to remove CVEs
+
+We've updated third party dependencies within ScriptRunner, including `jackson-databind`, to address known CVEs (Common Vulnerabilities and Exposures). These changes are part of our ongoing hardening work.
+
+### In-place upgrade bug fixed
+
+We've fixed an issue where, after upgrading ScriptRunner through the Universal Plugin Manager without restarting Confluence, custom script macros and custom REST endpoints could fail until the next restart. ScriptRunner now refreshes its caches on startup, so these features work as expected straight after an in-place upgrade.
+
 ## 10.22.0
 
 3 Dec 2026

@@ -18,6 +18,44 @@ The [ScriptRunner Migration Suite](../../migration-suite/uncategorized/s/script-
 
 If you have any questions, need help, or would like to request access, the quickest way to get assistance is through our [dedicated support portal](https://the-adaptavist-group-support.atlassian.net/servicedesk/customer/portal/1069).
 
+## 10.23.0
+
+16 Dec 2026
+
+### Security update
+
+We've made targeted security improvements in this release as part of our ongoing hardening work. For more details on how we handle security and vulnerability management, see our [Vulnerabilities and Security documentation](../get-started/vulnerabilities-and-security.md).
+
+### Third-party dependencies updated to remove CVEs
+
+We've updated third party dependencies within ScriptRunner, including `jackson-databind`, to address known CVEs (Common Vulnerabilities and Exposures). These changes are part of our ongoing hardening work.
+
+### Behaviours bugs fixed
+
+We've fixed multiple issues with Behaviours:
+
+-   When the Assignee or Reporter field was configured in a Behaviour, clicking the user profile icon beside the user's name on the issue view opened the Edit screen as well as the profile card. The icon now shows the user profile only.
+-   `setRequired()` and `setError()` had no effect on Date Time Picker fields in the Jira Service Management customer portal, so requests could be submitted with the field empty. Both methods now work as expected on these fields.
+
+### Database Picker bug fixed
+
+We've fixed an issue where a multi-select Database Picker field could add a second, unselected option when a value was typed and then clicked with the mouse during inline editing on the issue view. Only the selected value is now added.
+
+### LDAP Picker bug fixed
+
+We've fixed an issue where an LDAP Picker field created from the Jira Custom Fields administration page appeared as a Database Picker in Script Fields. These fields are now created as LDAP Picker fields as expected.
+
+### JQL function bugs fixed
+
+We've fixed multiple issues with ScriptRunner JQL functions:
+
+-   `issueFunction in expression()` evaluated the date-only Due Date field against UTC midnight instead of the instance timezone on Jira 11, so date calculations were offset by the timezone difference. Due Date calculations now use the instance timezone.
+-   `issueFunction in workLogged()` returned issues for queries using future dates, such as `after` a date that hasn't happened yet. These queries now return the correct results.
+
+### In-place upgrade bug fixed
+
+We've fixed an issue where, after upgrading ScriptRunner through the Universal Plugin Manager without restarting, some features kept using cached code from the previous install until the next restart. ScriptRunner now refreshes these caches on startup, so features work as expected straight after an in-place upgrade.
+
 ## 10.22.0
 
 3 Dec 2026

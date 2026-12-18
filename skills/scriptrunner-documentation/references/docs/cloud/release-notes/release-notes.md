@@ -20,6 +20,20 @@ If you have any questions, need help, or would like to request access, visit our
 
 ## December 2026
 
+### Advance notice: Unirest library upgrade
+
+ScriptRunner currently uses a Unirest version based on the 2.2.10 release from 2018, which is no longer maintained. Kong Unirest is the actively maintained version today.
+
+You will need to review your scripts that make HTTP requests against the Java HTTP client examples, update any affected scripts, and apply the documented fixes (which are safe to make before or after the Unirest upgrade).
+
+Check out [Advance notice: Unirest library upgrade](https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes#unirest-1gyrm3tq--en) in our Breaking Changes section for details on the upgrade and what you need to do. The deprecation report will soon flag any scripts that need updates, so you can focus only on those that require changes. We'll share more details in an upcoming announcement.
+
+### Atlassian Jira work item list endpoints deprecation
+
+Atlassian is deprecating eight Jira Software REST endpoints that list work items for a board, sprint, epic, or backlog. From January 30th, 2027, scripts that use these endpoints will stop working and return `410 Gone`.
+
+Check out [Atlassian Jira Work Item List Endpoints Deprecation](https://docs.adaptavist.com/sr4jc/latest/release-notes/breaking-changes/atlassian-jira-work-item-list-endpoints-deprecation) in our Breaking Changes section for the affected endpoints, their replacements, and how to update your scripts.
+
 ### MCP agent enhancements
 
 Your AI agent can now run scripts like the Script Console, check on long-running runs, and see which variables a listener script gets for its events. Check out [Connect AI Agents to ScriptRunner for Jira Cloud with MCP](../features/ai-and-agents/connect-ai-agents-to-script-runner-for-jira-cloud-with-mcp.md) for more information.

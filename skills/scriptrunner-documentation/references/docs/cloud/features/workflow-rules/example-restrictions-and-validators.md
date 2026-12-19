@@ -213,10 +213,10 @@ issue.attachments.filter(attachment => attachment.mimeType == 'application/pdf')
 
 ## Last field changed
 
-Check whether a specified field has been changed within the Work item's lifetime.
+Check whether a specified field was changed in the Work item's most recent update.
 
 ```
-issue.changelogs[0].items.some(i => i.field == 'Field Name')
+issue.changelogs.length > 0 && issue.changelogs[0].items.some(i => i.field == 'Field Name')
 ```
 
 ## Linked work

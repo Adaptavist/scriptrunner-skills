@@ -762,6 +762,20 @@
     "title": "Troubleshoot ScriptRunner Enhanced Search"
   },
   {
+    "docId": "doc-sr4jc-e0cb4917-2166-4e4f-9291-e29858baefd0-520f84746a414b2a",
+    "hierarchy": [
+      "Features",
+      "ScriptRunner Enhanced Search",
+      "Troubleshoot ScriptRunner Enhanced Search"
+    ],
+    "pageId": "e0cb4917-2166-4e4f-9291-e29858baefd0-520f84746a414b2a",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/detect-broken-filters-using-an-analyzer.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#detect_broken_filters_using_an_analyzer--en",
+    "spaceKey": "SR4JC",
+    "title": "Detect Broken Filters Using an Analyzer"
+  },
+  {
     "docId": "doc-sr4jc-e18bb458-eea0-4376-a47d-9253f0765945-da83f87e232df05f",
     "hierarchy": [
       "Features",
@@ -788,6 +802,20 @@
     "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#errors--en",
     "spaceKey": "SR4JC",
     "title": "Errors"
+  },
+  {
+    "docId": "doc-sr4jc-0d8bdbea-d135-4948-b3a0-0526159bc439-2f3d3787d8a80ff4",
+    "hierarchy": [
+      "Features",
+      "ScriptRunner Enhanced Search",
+      "Troubleshoot ScriptRunner Enhanced Search"
+    ],
+    "pageId": "0d8bdbea-d135-4948-b3a0-0526159bc439-2f3d3787d8a80ff4",
+    "platform": "cloud",
+    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug.md",
+    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#fixing_filters_affected_by_the_1_october_2026_bug--en",
+    "spaceKey": "SR4JC",
+    "title": "Fixing Filters Affected by the 1 October 2026 Bug"
   },
   {
     "docId": "doc-sr4jc-574c9675-3a4a-489a-93ab-86b50c9aed7d-967b1587fe86ae0e",
@@ -872,34 +900,6 @@
     "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#use-currentuser-jql-function--en",
     "spaceKey": "SR4JC",
     "title": "Use currentUser JQL Function"
-  },
-  {
-    "docId": "doc-sr4jc-e0cb4917-2166-4e4f-9291-e29858baefd0-0f131340cb9cc341",
-    "hierarchy": [
-      "Features",
-      "ScriptRunner Enhanced Search",
-      "Troubleshoot ScriptRunner Enhanced Search"
-    ],
-    "pageId": "e0cb4917-2166-4e4f-9291-e29858baefd0-0f131340cb9cc341",
-    "platform": "cloud",
-    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/detect-broken-filters-using-an-analyzer.md",
-    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/detect-broken-filters-using-an-analyzer",
-    "spaceKey": "SR4JC",
-    "title": "Detect Broken Filters Using an Analyzer"
-  },
-  {
-    "docId": "doc-sr4jc-0d8bdbea-d135-4948-b3a0-0526159bc439-20475acc900495e0",
-    "hierarchy": [
-      "Features",
-      "ScriptRunner Enhanced Search",
-      "Troubleshoot ScriptRunner Enhanced Search"
-    ],
-    "pageId": "0d8bdbea-d135-4948-b3a0-0526159bc439-20475acc900495e0",
-    "platform": "cloud",
-    "relativePath": "references/docs/cloud/features/script-runner-enhanced-search/troubleshoot-script-runner-enhanced-search/fixing-filters-affected-by-the-1-october-2026-bug.md",
-    "sourceUrl": "https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/fixing-filters-affected-by-the-1-october-2026-bug",
-    "spaceKey": "SR4JC",
-    "title": "Fixing Filters Affected by the 1 October 2026 Bug"
   },
   {
     "docId": "doc-sr4jc-fb41820b-6513-4325-baaf-33655fc8ec86-7e9ab2c5e4bdcbad",

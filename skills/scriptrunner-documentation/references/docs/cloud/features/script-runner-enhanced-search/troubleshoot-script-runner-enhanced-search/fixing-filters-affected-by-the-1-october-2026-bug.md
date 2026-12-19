@@ -3,8 +3,8 @@
 - Platform: cloud
 - Space: SR4JC
 - Hierarchy: Features > ScriptRunner Enhanced Search > Troubleshoot ScriptRunner Enhanced Search
-- Doc ID: doc-sr4jc-0d8bdbea-d135-4948-b3a0-0526159bc439-20475acc900495e0
-- Source: https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en/fixing-filters-affected-by-the-1-october-2026-bug
+- Doc ID: doc-sr4jc-0d8bdbea-d135-4948-b3a0-0526159bc439-2f3d3787d8a80ff4
+- Source: https://docs.adaptavist.com/sr4jc/latest/features/scriptrunner-enhanced-search#troubleshoot-scriptrunner-enhanced-search--en#fixing_filters_affected_by_the_1_october_2026_bug--en
 
 Learn how to identify and correct Jira Enhanced Search filters affected by the 1 October 2026 bug, or remove filters that are no longer needed.
 

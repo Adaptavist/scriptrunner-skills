@@ -21,7 +21,7 @@ We will initiate the transfer of your filters according to a planned migration s
 
 To avoid disruption during the rollout of the new app version, you must identify any existing saved filters that require attention to ensure a successful migration from the current Connect platform to Forge.
 
-Warning: At the time of publication, the timeout limit was 25 seconds. In [August 2026No Content found for /db/organizations/adaptavist/repositories/production/content/documents/Adaptavist\_Content/ScriptRunner/ScriptRunner\_for\_Jira\_Cloud\_SR4JC/topics/release\_notesaugust\_2026.dita](https://docs.adaptavist.com/db/organizations/adaptavist/repositories/production/content/documents/Adaptavist_Content/ScriptRunner/ScriptRunner_for_Jira_Cloud_SR4JC/topics/release_notesaugust_2026.dita), it was raised to 55 seconds. This page has been updated with that new limit.
+Warning: At the time of publication, the timeout limit was 25 seconds. In [August 2026No Content found for release\_notesaugust\_2026.dita](https://docs.adaptavist.com/sr4jc/latest/release-notes/release_notesaugust_2026.dita), it was raised to 55 seconds. This page has been updated with that new limit.
 
 1.  Detect broken filters.
     
